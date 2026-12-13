@@ -2,3 +2,21 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 *.pyc
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Environment and secrets
+.env
+venv/
+.venv/
+**/venv/
+**/.venv/
+
+# Uploaded private documents
+Backend_V2/uploads/*
+!Backend_V2/uploads/.gitkeep
+
+# Ignore accidental duplicate folder
+/Backend/Backend_V2/
