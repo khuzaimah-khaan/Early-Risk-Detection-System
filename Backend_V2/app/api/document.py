@@ -22,6 +22,7 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".xlsx"}
 
 
+# Upload Document
 @router.post("/upload/{project_id}")
 def upload_document(
     project_id: int,
@@ -99,3 +100,45 @@ def upload_document(
 
     finally:
         file.file.close()
+
+
+# Get All Documents of a Project
+@router.get("/project/{project_id}")
+def get_project_documents(
+    project_id: int,
+    db: Session = Depends(get_db)
+):
+    project = db.query(Project).filter(
+        Project.id == project_id
+    ).first()
+
+    if project is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Project not found"
+        )
+
+    documents = db.query(Document).filter(
+        Document.project_id == project_id
+    ).all()
+
+    return documents
+
+
+# Get Document by ID
+@router.get("/{document_id}")
+def get_document(
+    document_id: int,
+    db: Session = Depends(get_db)
+):
+    document = db.query(Document).filter(
+        Document.id == document_id
+    ).first()
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found"
+        )
+
+    return document
