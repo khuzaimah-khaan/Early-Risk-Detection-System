@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "risk-engine"
+version = "0.1.0"
+description = "Python risk-intelligence engine for the Early Risk Detection System FYP"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pandas>=2.1", "openpyxl>=3.1"]
+
+[tool.setuptools]
+packages = ["risk_engine"]
+
+[tool.setuptools.package-data]
+risk_engine = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,243 @@
+{
+  "request": {
+    "project": {
+      "phase": "Design"
+    },
+    "indicators": [
+      {
+        "indicator_id": "i1",
+        "type": "ksloc",
+        "value": 140,
+        "document_id": "d1",
+        "evidence_excerpt": "140 KSLOC",
+        "extraction_confidence": 0.9
+      }
+    ]
+  },
+  "response": {
+    "engine_version": "0.1.0",
+    "kb_version": "kb-0.1.0",
+    "scoring_rule_version": "sr-0.1.0-proposed",
+    "bands_approved": false,
+    "summary": {
+      "findings": 1,
+      "by_level": {
+        "Critical": 1,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "Not assessed": 0
+      },
+      "requires_review": 0,
+      "risks_evaluated": 8,
+      "risks_with_data_gaps": 7
+    },
+    "findings": [
+      {
+        "id": "R01",
+        "risk_id": "R01",
+        "title": "Very large system size",
+        "summary": "Integration defects and estimation error grow beyond plan because the system is very large.",
+        "risk_event": "Integration defects and estimation error grow beyond plan because the system is very large.",
+        "category": "Product Size",
+        "category_code": "PS",
+        "status": "candidate_assessed",
+        "assessment_status": "assessed",
+        "level": "Critical",
+        "risk_level": "Critical",
+        "level_status": "provisional",
+        "likelihood": 4,
+        "impact": 4,
+        "score": 16,
+        "confidence": 0.9,
+        "rationale": "Very large system size: ksloc = 140 falls in band '>= 120 KSLOC' (workbook probability 0.8, impact level 4) -> likelihood 4, impact 4; score = 4 x 4 = 16 -> Critical (PROVISIONAL bands (not yet approved)).",
+        "review_reasons": [],
+        "assessment_basis": "band_table",
+        "scoring_inputs": {
+          "metric_indicator": "ksloc",
+          "observed_values": [
+            140.0
+          ],
+          "band": ">= 120 KSLOC",
+          "band_probability": 0.8,
+          "source_impact_level": 4
+        },
+        "scoring_rule_version": "sr-0.1.0-proposed",
+        "bands_approved": false,
+        "sei_class": "Product Engineering",
+        "sei_element": "Requirements",
+        "sei_attribute": "Scale",
+        "sei_path": "Product Engineering > Requirements > Scale",
+        "sei_mapping_status": "mapped_pending_review",
+        "sei_mapping_note": "Requirements > Scale: attribute concerns requirements implying a larger system than the organisation has handled. (Proposed mapping; not yet reviewed.)",
+        "potential_consequences": [
+          "Increased integration defects",
+          "Schedule and cost overrun if the size estimate is exceeded"
+        ],
+        "potential_impacts": [
+          "Increased integration defects",
+          "Schedule and cost overrun if the size estimate is exceeded"
+        ],
+        "contributing_factors": [
+          "Estimated size is 120 KSLOC or more"
+        ],
+        "matched_factors": [
+          {
+            "factor_id": "F-R01-1",
+            "label": "Estimated size is 120 KSLOC or more",
+            "role": "primary",
+            "indicator_id": "i1",
+            "indicator_type": "ksloc",
+            "observed_value": 140.0,
+            "unit": "KSLOC",
+            "condition": "ksloc = 140 (>= 120)"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "R01-ev1",
+            "indicator_id": "i1",
+            "document_id": "d1",
+            "document_name": "d1",
+            "page": null,
+            "section": null,
+            "chunk_id": null,
+            "excerpt": "140 KSLOC",
+            "confidence": 0.9,
+            "status": "extracted"
+          }
+        ],
+        "recommendations": [
+          {
+            "id": "MIT-R01-MIT",
+            "title": "Mitigation: Very large system size",
+            "description": "Decompose into subsystems (Pressman modular decomposition); re-estimate effort with COCOMO II after decomposition.",
+            "kind": "mitigation",
+            "linked_risk_id": "R01",
+            "linked_factor_ids": [
+              "F-R01-1"
+            ],
+            "why_recommended": "Linked to the matched factor(s): Estimated size is 120 KSLOC or more.",
+            "monitoring_metric": "KSLOC growth vs. estimate at each phase gate; trigger if actual > 120% of estimate",
+            "applicability_status": "unspecified",
+            "sources": [
+              {
+                "title": "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R01",
+                "source_type": "project knowledge base (Pressman RMMM)"
+              }
+            ]
+          },
+          {
+            "id": "MIT-R01-MON",
+            "title": "Monitoring: Very large system size",
+            "description": "Track KSLOC growth at each phase gate.",
+            "kind": "monitoring",
+            "linked_risk_id": "R01",
+            "linked_factor_ids": [
+              "F-R01-1"
+            ],
+            "why_recommended": "Linked to the matched factor(s): Estimated size is 120 KSLOC or more.",
+            "monitoring_metric": "KSLOC growth vs. estimate at each phase gate; trigger if actual > 120% of estimate",
+            "applicability_status": "unspecified",
+            "sources": [
+              {
+                "title": "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R01",
+                "source_type": "project knowledge base (Pressman RMMM)"
+              }
+            ]
+          },
+          {
+            "id": "MIT-R01-MAN",
+            "title": "Management: Very large system size",
+            "description": "Allocate 15% schedule reserve for integration; consider incremental delivery.",
+            "kind": "management",
+            "linked_risk_id": "R01",
+            "linked_factor_ids": [
+              "F-R01-1"
+            ],
+            "why_recommended": "Linked to the matched factor(s): Estimated size is 120 KSLOC or more.",
+            "monitoring_metric": "KSLOC growth vs. estimate at each phase gate; trigger if actual > 120% of estimate",
+            "applicability_status": "unspecified",
+            "sources": [
+              {
+                "title": "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R01",
+                "source_type": "project knowledge base (Pressman RMMM)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "data_gaps": [
+      "No 'product_complexity' indicator was supplied, so 'High product complexity' could not be evaluated.",
+      "No 'requirements_change_count' indicator was supplied, so 'Requirements volatility' could not be evaluated.",
+      "No 'schedule_pressure_index' indicator was supplied, so 'Severe schedule compression' could not be evaluated.",
+      "No 'capability_index' indicator was supplied, so 'Low team capability' could not be evaluated.",
+      "No 'defect_density' indicator was supplied, so 'Defect density out of control' could not be evaluated.",
+      "No 'defect_resolution_rate' indicator was supplied, so 'Defect backlog accumulating' could not be evaluated.",
+      "No 'defect_trend' indicator was supplied, so 'Increasing defect trend' could not be evaluated."
+    ],
+    "data_gap_details": [
+      {
+        "risk_id": "R02",
+        "title": "High product complexity",
+        "indicator_type": "product_complexity",
+        "reason": "indicator_not_supplied",
+        "message": "No 'product_complexity' indicator was supplied, so 'High product complexity' could not be evaluated."
+      },
+      {
+        "risk_id": "R03",
+        "title": "Requirements volatility",
+        "indicator_type": "requirements_change_count",
+        "reason": "indicator_not_supplied",
+        "message": "No 'requirements_change_count' indicator was supplied, so 'Requirements volatility' could not be evaluated."
+      },
+      {
+        "risk_id": "R04",
+        "title": "Severe schedule compression",
+        "indicator_type": "schedule_pressure_index",
+        "reason": "indicator_not_supplied",
+        "message": "No 'schedule_pressure_index' indicator was supplied, so 'Severe schedule compression' could not be evaluated."
+      },
+      {
+        "risk_id": "R05",
+        "title": "Low team capability",
+        "indicator_type": "capability_index",
+        "reason": "indicator_not_supplied",
+        "message": "No 'capability_index' indicator was supplied, so 'Low team capability' could not be evaluated."
+      },
+      {
+        "risk_id": "R06",
+        "title": "Defect density out of control",
+        "indicator_type": "defect_density",
+        "reason": "indicator_not_supplied",
+        "message": "No 'defect_density' indicator was supplied, so 'Defect density out of control' could not be evaluated."
+      },
+      {
+        "risk_id": "R07",
+        "title": "Defect backlog accumulating",
+        "indicator_type": "defect_resolution_rate",
+        "reason": "indicator_not_supplied",
+        "message": "No 'defect_resolution_rate' indicator was supplied, so 'Defect backlog accumulating' could not be evaluated."
+      },
+      {
+        "risk_id": "R08",
+        "title": "Increasing defect trend",
+        "indicator_type": "defect_trend",
+        "reason": "indicator_not_supplied",
+        "message": "No 'defect_trend' indicator was supplied, so 'Increasing defect trend' could not be evaluated."
+      }
+    ],
+    "indicator_issues": [],
+    "limitations": [
+      "Risk findings are candidate risks produced by reviewed rules; each must be confirmed by a human reviewer.",
+      "Likelihood/impact come from rule bands in the project workbook, converted to a 1-5 scale by proposed (unapproved) settings.",
+      "Severity bands (Low/Medium/High/Critical) are proposed and provisional until approved by the team/supervisor.",
+      "SEI mappings are proposals until reviewed; unmapped risks are reported as unverified.",
+      "Historical similarity is descriptive only; the reference dataset is rule-derived synthetic data, not observed project outcomes, and similarity is not a failure probability.",
+      "Extraction confidence is used only to gate review; it is not a risk probability."
+    ],
+    "historical_comparison": null,
+    "historical_comparison_note": "Historical comparison not run: Only 1 comparable feature(s) ['KSLOC']; at least 3 are required."
+  }
+}

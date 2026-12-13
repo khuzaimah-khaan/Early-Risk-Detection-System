@@ -1,0 +1,510 @@
+{
+  "engine_version": "0.1.0",
+  "kb_version": "kb-0.1.0",
+  "scoring_rule_version": "sr-0.1.0-proposed",
+  "bands_approved": false,
+  "summary": {
+    "findings": 2,
+    "by_level": {
+      "Critical": 1,
+      "High": 1,
+      "Medium": 0,
+      "Low": 0,
+      "Not assessed": 0
+    },
+    "requires_review": 0,
+    "risks_evaluated": 8,
+    "risks_with_data_gaps": 0
+  },
+  "findings": [
+    {
+      "id": "R04",
+      "risk_id": "R04",
+      "title": "Severe schedule compression",
+      "summary": "Delivery is threatened because the allocated duration is far shorter than the COCOMO II estimate.",
+      "risk_event": "Delivery is threatened because the allocated duration is far shorter than the COCOMO II estimate.",
+      "category": "Process",
+      "category_code": "PR",
+      "status": "candidate_assessed",
+      "assessment_status": "assessed",
+      "level": "Critical",
+      "risk_level": "Critical",
+      "level_status": "provisional",
+      "likelihood": 5,
+      "impact": 4,
+      "score": 20,
+      "confidence": 1.0,
+      "rationale": "Severe schedule compression: schedule_pressure_index = 2.5 falls in band 'SPI >= 1.8' (workbook probability 0.9, impact level 4) -> likelihood 5, impact 4; score = 5 x 4 = 20 -> Critical (PROVISIONAL bands (not yet approved)).",
+      "review_reasons": [],
+      "assessment_basis": "band_table",
+      "scoring_inputs": {
+        "metric_indicator": "schedule_pressure_index",
+        "observed_values": [
+          2.5
+        ],
+        "band": "SPI >= 1.8",
+        "band_probability": 0.9,
+        "source_impact_level": 4
+      },
+      "scoring_rule_version": "sr-0.1.0-proposed",
+      "bands_approved": false,
+      "sei_class": "Program Constraints",
+      "sei_element": "Resources",
+      "sei_attribute": "Schedule",
+      "sei_path": "Program Constraints > Resources > Schedule",
+      "sei_mapping_status": "mapped_pending_review",
+      "sei_mapping_note": "Resources > Schedule: attribute concerns adequacy and stability of the schedule. (Proposed mapping; not yet reviewed.)",
+      "potential_consequences": [
+        "Threat to successful delivery"
+      ],
+      "potential_impacts": [
+        "Threat to successful delivery"
+      ],
+      "contributing_factors": [
+        "Schedule pressure index is 1.8 or more"
+      ],
+      "matched_factors": [
+        {
+          "factor_id": "F-R04-1",
+          "label": "Schedule pressure index is 1.8 or more",
+          "role": "primary",
+          "indicator_id": "ds1-schedule_pressure_index",
+          "indicator_type": "schedule_pressure_index",
+          "observed_value": 2.5,
+          "unit": "ratio",
+          "condition": "schedule_pressure_index = 2.5 (>= 1.8)"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "R04-ev1",
+          "indicator_id": "ds1-schedule_pressure_index",
+          "document_id": "dataset:Software_Project_Risk_DATASET.xlsx",
+          "document_name": "Software_Project_Risk_DATASET.xlsx",
+          "page": null,
+          "section": "Dataset sheet, Project_ID 1",
+          "chunk_id": null,
+          "excerpt": "Schedule_Pressure_Index = 2.5 (Project_ID 1)",
+          "confidence": 1.0,
+          "status": "extracted"
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "MIT-R04-MIT",
+          "title": "Mitigation: Severe schedule compression",
+          "description": "Negotiate deadline using COCOMO II TDEV as evidence; reduce scope for a fixed date; add schedule reserve = 20% of PM.",
+          "kind": "mitigation",
+          "linked_risk_id": "R04",
+          "linked_factor_ids": [
+            "F-R04-1"
+          ],
+          "why_recommended": "Linked to the matched factor(s): Schedule pressure index is 1.8 or more.",
+          "monitoring_metric": "Recalculate SPI each sprint; trigger at SPI > 1.5-1.8",
+          "applicability_status": "unspecified",
+          "sources": [
+            {
+              "title": "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R04",
+              "source_type": "project knowledge base (Pressman RMMM)"
+            }
+          ]
+        },
+        {
+          "id": "MIT-R04-MON",
+          "title": "Monitoring: Severe schedule compression",
+          "description": "Recalculate SPI at each sprint.",
+          "kind": "monitoring",
+          "linked_risk_id": "R04",
+          "linked_factor_ids": [
+            "F-R04-1"
+          ],
+          "why_recommended": "Linked to the matched factor(s): Schedule pressure index is 1.8 or more.",
+          "monitoring_metric": "Recalculate SPI each sprint; trigger at SPI > 1.5-1.8",
+          "applicability_status": "unspecified",
+          "sources": [
+            {
+              "title": "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R04",
+              "source_type": "project knowledge base (Pressman RMMM)"
+            }
+          ]
+        },
+        {
+          "id": "MIT-R04-MAN",
+          "title": "Management: Severe schedule compression",
+          "description": "Invoke scope renegotiation with stakeholders; parallel-track independent modules.",
+          "kind": "management",
+          "linked_risk_id": "R04",
+          "linked_factor_ids": [
+            "F-R04-1"
+          ],
+          "why_recommended": "Linked to the matched factor(s): Schedule pressure index is 1.8 or more.",
+          "monitoring_metric": "Recalculate SPI each sprint; trigger at SPI > 1.5-1.8",
+          "applicability_status": "unspecified",
+          "sources": [
+            {
+              "title": "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R04",
+              "source_type": "project knowledge base (Pressman RMMM)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "risk_id": "R02",
+      "title": "High product complexity",
+      "summary": "Defect injection and implementation difficulty rise because product complexity is rated High or Very High.",
+      "risk_event": "Defect injection and implementation difficulty rise because product complexity is rated High or Very High.",
+      "category": "Technology",
+      "category_code": "TE",
+      "status": "candidate_assessed",
+      "assessment_status": "assessed",
+      "level": "High",
+      "risk_level": "High",
+      "level_status": "provisional",
+      "likelihood": 4,
+      "impact": 3,
+      "score": 12,
+      "confidence": 1.0,
+      "rationale": "High product complexity: product_complexity = 4 falls in band 'CPLX 4 (High)' (workbook probability 0.65, impact level 3) -> likelihood 4, impact 3; score = 4 x 3 = 12 -> High (PROVISIONAL bands (not yet approved)).",
+      "review_reasons": [],
+      "assessment_basis": "band_table",
+      "scoring_inputs": {
+        "metric_indicator": "product_complexity",
+        "observed_values": [
+          4
+        ],
+        "band": "CPLX 4 (High)",
+        "band_probability": 0.65,
+        "source_impact_level": 3
+      },
+      "scoring_rule_version": "sr-0.1.0-proposed",
+      "bands_approved": false,
+      "sei_class": "Product Engineering",
+      "sei_element": "Design",
+      "sei_attribute": "Difficulty",
+      "sei_path": "Product Engineering > Design > Difficulty",
+      "sei_mapping_status": "mapped_pending_review",
+      "sei_mapping_note": "Design > Difficulty: attribute concerns difficulty of the design/implementation. (Proposed mapping; not yet reviewed.)",
+      "potential_consequences": [
+        "Higher defect-injection rate",
+        "Greater implementation difficulty"
+      ],
+      "potential_impacts": [
+        "Higher defect-injection rate",
+        "Greater implementation difficulty"
+      ],
+      "contributing_factors": [
+        "Product complexity (CPLX) is High or Very High"
+      ],
+      "matched_factors": [
+        {
+          "factor_id": "F-R02-1",
+          "label": "Product complexity (CPLX) is High or Very High",
+          "role": "primary",
+          "indicator_id": "ds1-product_complexity",
+          "indicator_type": "product_complexity",
+          "observed_value": 4,
+          "unit": "ordinal 1-5",
+          "condition": "product_complexity = 4 (>= 4)"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "R02-ev1",
+          "indicator_id": "ds1-product_complexity",
+          "document_id": "dataset:Software_Project_Risk_DATASET.xlsx",
+          "document_name": "Software_Project_Risk_DATASET.xlsx",
+          "page": null,
+          "section": "Dataset sheet, Project_ID 1",
+          "chunk_id": null,
+          "excerpt": "CPLX = 4 (Project_ID 1)",
+          "confidence": 1.0,
+          "status": "extracted"
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "MIT-R02-MIT",
+          "title": "Mitigation: High product complexity",
+          "description": "Formal design reviews (Pressman technical review); use design patterns to reduce architectural complexity.",
+          "kind": "mitigation",
+          "linked_risk_id": "R02",
+          "linked_factor_ids": [
+            "F-R02-1"
+          ],
+          "why_recommended": "Linked to the matched factor(s): Product complexity (CPLX) is High or Very High.",
+          "monitoring_metric": "Re-rate CPLX at each design-phase change",
+          "applicability_status": "unspecified",
+          "sources": [
+            {
+              "title": "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R02",
+              "source_type": "project knowledge base (Pressman RMMM)"
+            }
+          ]
+        },
+        {
+          "id": "MIT-R02-MON",
+          "title": "Monitoring: High product complexity",
+          "description": "Re-rate CPLX if architecture changes.",
+          "kind": "monitoring",
+          "linked_risk_id": "R02",
+          "linked_factor_ids": [
+            "F-R02-1"
+          ],
+          "why_recommended": "Linked to the matched factor(s): Product complexity (CPLX) is High or Very High.",
+          "monitoring_metric": "Re-rate CPLX at each design-phase change",
+          "applicability_status": "unspecified",
+          "sources": [
+            {
+              "title": "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R02",
+              "source_type": "project knowledge base (Pressman RMMM)"
+            }
+          ]
+        },
+        {
+          "id": "MIT-R02-MAN",
+          "title": "Management: High product complexity",
+          "description": "Add specialist developers for high-CPLX modules; budget 20% extra testing time.",
+          "kind": "management",
+          "linked_risk_id": "R02",
+          "linked_factor_ids": [
+            "F-R02-1"
+          ],
+          "why_recommended": "Linked to the matched factor(s): Product complexity (CPLX) is High or Very High.",
+          "monitoring_metric": "Re-rate CPLX at each design-phase change",
+          "applicability_status": "unspecified",
+          "sources": [
+            {
+              "title": "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R02",
+              "source_type": "project knowledge base (Pressman RMMM)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "data_gaps": [],
+  "data_gap_details": [],
+  "indicator_issues": [],
+  "limitations": [
+    "Risk findings are candidate risks produced by reviewed rules; each must be confirmed by a human reviewer.",
+    "Likelihood/impact come from rule bands in the project workbook, converted to a 1-5 scale by proposed (unapproved) settings.",
+    "Severity bands (Low/Medium/High/Critical) are proposed and provisional until approved by the team/supervisor.",
+    "SEI mappings are proposals until reviewed; unmapped risks are reported as unverified.",
+    "Historical similarity is descriptive only; the reference dataset is rule-derived synthetic data, not observed project outcomes, and similarity is not a failure probability.",
+    "Extraction confidence is used only to gate review; it is not a risk probability."
+  ],
+  "historical_comparison": {
+    "method": "range_normalised_mean_absolute_difference",
+    "reference_size": 1500,
+    "compared_features": [
+      "KSLOC",
+      "CPLX",
+      "Capability_Index",
+      "Requirements_Change_Count",
+      "Schedule_Pressure_Index",
+      "Team_Size",
+      "Defect_Density",
+      "Defect_Resolution_Rate",
+      "Defect_Trend"
+    ],
+    "skipped_features": [],
+    "coverage": 1.0,
+    "out_of_reference_range": [],
+    "percentile_in_reference": {
+      "KSLOC": 62.1,
+      "CPLX": 85.6,
+      "Capability_Index": 100.0,
+      "Requirements_Change_Count": 44.1,
+      "Schedule_Pressure_Index": 100.0,
+      "Team_Size": 62.8,
+      "Defect_Density": 80.3,
+      "Defect_Resolution_Rate": 67.4,
+      "Defect_Trend": 28.3
+    },
+    "neighbours": [
+      {
+        "project_id": 1,
+        "similarity": 1.0,
+        "closest_features": [
+          "KSLOC",
+          "CPLX",
+          "Capability_Index"
+        ],
+        "most_different_features": [],
+        "feature_values": {
+          "KSLOC": 78.4,
+          "CPLX": 4.0,
+          "Capability_Index": 3.0,
+          "Requirements_Change_Count": 5.0,
+          "Schedule_Pressure_Index": 2.5,
+          "Team_Size": 10.0,
+          "Defect_Density": 12.42,
+          "Defect_Resolution_Rate": 77.1,
+          "Defect_Trend": 1.0
+        },
+        "normalized_differences": {
+          "KSLOC": 0.0,
+          "CPLX": 0.0,
+          "Capability_Index": 0.0,
+          "Requirements_Change_Count": 0.0,
+          "Schedule_Pressure_Index": 0.0,
+          "Team_Size": 0.0,
+          "Defect_Density": 0.0,
+          "Defect_Resolution_Rate": 0.0,
+          "Defect_Trend": 0.0
+        }
+      },
+      {
+        "project_id": 1486,
+        "similarity": 0.9269,
+        "closest_features": [
+          "CPLX",
+          "Capability_Index",
+          "Schedule_Pressure_Index"
+        ],
+        "most_different_features": [
+          "KSLOC",
+          "Requirements_Change_Count",
+          "Team_Size"
+        ],
+        "feature_values": {
+          "KSLOC": 107.4,
+          "CPLX": 4.0,
+          "Capability_Index": 3.0,
+          "Requirements_Change_Count": 2.0,
+          "Schedule_Pressure_Index": 2.5,
+          "Team_Size": 8.0,
+          "Defect_Density": 12.26,
+          "Defect_Resolution_Rate": 66.1,
+          "Defect_Trend": 1.0
+        },
+        "normalized_differences": {
+          "KSLOC": 0.195,
+          "CPLX": 0.0,
+          "Capability_Index": 0.0,
+          "Requirements_Change_Count": 0.1667,
+          "Schedule_Pressure_Index": 0.0,
+          "Team_Size": 0.1667,
+          "Defect_Density": 0.0062,
+          "Defect_Resolution_Rate": 0.1236,
+          "Defect_Trend": 0.0
+        }
+      },
+      {
+        "project_id": 962,
+        "similarity": 0.9103,
+        "closest_features": [
+          "CPLX",
+          "Capability_Index",
+          "Schedule_Pressure_Index"
+        ],
+        "most_different_features": [
+          "KSLOC",
+          "Defect_Resolution_Rate",
+          "Defect_Density"
+        ],
+        "feature_values": {
+          "KSLOC": 149.8,
+          "CPLX": 4.0,
+          "Capability_Index": 3.0,
+          "Requirements_Change_Count": 4.0,
+          "Schedule_Pressure_Index": 2.5,
+          "Team_Size": 10.0,
+          "Defect_Density": 14.6,
+          "Defect_Resolution_Rate": 93.8,
+          "Defect_Trend": 1.0
+        },
+        "normalized_differences": {
+          "KSLOC": 0.4802,
+          "CPLX": 0.0,
+          "Capability_Index": 0.0,
+          "Requirements_Change_Count": 0.0556,
+          "Schedule_Pressure_Index": 0.0,
+          "Team_Size": 0.0,
+          "Defect_Density": 0.0841,
+          "Defect_Resolution_Rate": 0.1876,
+          "Defect_Trend": 0.0
+        }
+      },
+      {
+        "project_id": 1374,
+        "similarity": 0.9023,
+        "closest_features": [
+          "Capability_Index",
+          "Team_Size",
+          "Defect_Trend"
+        ],
+        "most_different_features": [
+          "CPLX",
+          "Defect_Density",
+          "Requirements_Change_Count"
+        ],
+        "feature_values": {
+          "KSLOC": 66.5,
+          "CPLX": 3.0,
+          "Capability_Index": 3.0,
+          "Requirements_Change_Count": 8.0,
+          "Schedule_Pressure_Index": 2.27,
+          "Team_Size": 10.0,
+          "Defect_Density": 6.65,
+          "Defect_Resolution_Rate": 80.0,
+          "Defect_Trend": 1.0
+        },
+        "normalized_differences": {
+          "KSLOC": 0.08,
+          "CPLX": 0.25,
+          "Capability_Index": 0.0,
+          "Requirements_Change_Count": 0.1667,
+          "Schedule_Pressure_Index": 0.1278,
+          "Team_Size": 0.0,
+          "Defect_Density": 0.2225,
+          "Defect_Resolution_Rate": 0.0326,
+          "Defect_Trend": 0.0
+        }
+      },
+      {
+        "project_id": 325,
+        "similarity": 0.8949,
+        "closest_features": [
+          "CPLX",
+          "Capability_Index",
+          "Schedule_Pressure_Index"
+        ],
+        "most_different_features": [
+          "Defect_Trend",
+          "KSLOC",
+          "Team_Size"
+        ],
+        "feature_values": {
+          "KSLOC": 46.0,
+          "CPLX": 4.0,
+          "Capability_Index": 3.0,
+          "Requirements_Change_Count": 6.0,
+          "Schedule_Pressure_Index": 2.49,
+          "Team_Size": 9.0,
+          "Defect_Density": 13.8,
+          "Defect_Resolution_Rate": 79.8,
+          "Defect_Trend": 2.0
+        },
+        "normalized_differences": {
+          "KSLOC": 0.2179,
+          "CPLX": 0.0,
+          "Capability_Index": 0.0,
+          "Requirements_Change_Count": 0.0556,
+          "Schedule_Pressure_Index": 0.0056,
+          "Team_Size": 0.0833,
+          "Defect_Density": 0.0532,
+          "Defect_Resolution_Rate": 0.0303,
+          "Defect_Trend": 0.5
+        }
+      }
+    ],
+    "mean_similarity_top_k": 0.9269,
+    "notice": "Descriptive similarity to rows of a rule-derived, synthetic-scenario dataset. It is NOT a failure probability and NOT a prediction of this project's risk level."
+  },
+  "historical_comparison_note": null,
+  "input_source": "dataset_row",
+  "input_source_note": "DEMO: indicators come from a structured dataset row, not from extracted project documents."
+}

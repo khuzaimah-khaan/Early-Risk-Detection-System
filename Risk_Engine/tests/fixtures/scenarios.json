@@ -1,0 +1,9 @@
+{"note": "Pilot scenarios authored from the workbook trigger rules to exercise the matcher. They are unit-test fixtures, NOT independent ground truth and NOT the held-out evaluation set.",
+ "scenarios": [
+  {"id": "S1_all_clear", "indicators": {"ksloc": 50, "product_complexity": 2, "capability_index": 3, "requirements_change_count": 2, "schedule_pressure_index": 1.0, "defect_density": 4.0, "defect_resolution_rate": 80, "defect_trend": 1, "team_size": 7}, "expected": []},
+  {"id": "S2_size_and_schedule", "indicators": {"ksloc": 135, "schedule_pressure_index": 1.9, "capability_index": 2}, "expected": ["R01", "R04"]},
+  {"id": "S3_boundaries_just_below", "indicators": {"ksloc": 119.9, "product_complexity": 3, "requirements_change_count": 9, "schedule_pressure_index": 1.79, "defect_density": 17.99, "defect_resolution_rate": 40}, "expected": []},
+  {"id": "S4_boundaries_exactly_at", "indicators": {"ksloc": 120, "product_complexity": 4, "requirements_change_count": 10, "schedule_pressure_index": 1.8, "defect_density": 18, "defect_resolution_rate": 39.9}, "expected": ["R01", "R02", "R03", "R04", "R06", "R07"]},
+  {"id": "S5_low_capability_small_team", "indicators": {"capability_index": 1, "team_size": 3}, "expected": ["R05"]},
+  {"id": "S6_quality_trouble", "indicators": {"defect_density": 22, "defect_resolution_rate": 20, "defect_trend": 3}, "expected": ["R06", "R07", "R08"]}
+ ]}

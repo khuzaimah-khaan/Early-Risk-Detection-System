@@ -1,0 +1,538 @@
+{
+  "schema_version": "1.0",
+  "kb_version": "kb-0.1.0",
+  "source_workbook": "Software_Project_Risk_DATASET.xlsx",
+  "impact_scale_note": "Workbook impact scale is ASCENDING: 1=Negligible, 2=Marginal, 3=Critical, 4=Catastrophic (disclosed inversion of Pressman's descending scale).",
+  "dataset_label_aggregation": {
+    "weights": {
+      "PS": 0.18,
+      "TE": 0.14,
+      "CU": 0.2,
+      "PR": 0.24,
+      "ST": 0.1,
+      "QL": 0.14
+    },
+    "source": "Risk_Calculation_Engine!X6:Y11",
+    "note": "Proposed by the dataset authors, not a Pressman formula. Used only to audit/reproduce the dataset labels."
+  },
+  "risks": [
+    {
+      "risk_id": "R01",
+      "title": "Very large system size",
+      "category_code": "PS",
+      "category": "Product Size",
+      "pressman_category": "PS",
+      "description": "KSLOC >= 120: very large system increases integration defects and estimation error",
+      "risk_event": "Integration defects and estimation error grow beyond plan because the system is very large.",
+      "potential_impacts": [
+        "Increased integration defects",
+        "Schedule and cost overrun if the size estimate is exceeded"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R01-1",
+          "label": "Estimated size is 120 KSLOC or more",
+          "indicator_type": "ksloc",
+          "operator": ">=",
+          "threshold": 120,
+          "role": "primary"
+        }
+      ],
+      "scoring": {
+        "metric_indicator": "ksloc",
+        "rmmm_impact": 4,
+        "bands": [
+          {
+            "lower": null,
+            "upper": 25,
+            "probability": 0.3,
+            "impact": 1,
+            "label": "< 25 KSLOC"
+          },
+          {
+            "lower": 25,
+            "upper": 75,
+            "probability": 0.5,
+            "impact": 2,
+            "label": "25 to < 75 KSLOC"
+          },
+          {
+            "lower": 75,
+            "upper": 120,
+            "probability": 0.65,
+            "impact": 3,
+            "label": "75 to < 120 KSLOC"
+          },
+          {
+            "lower": 120,
+            "upper": null,
+            "probability": 0.8,
+            "impact": 4,
+            "label": ">= 120 KSLOC"
+          }
+        ],
+        "likelihood_basis": "band_table",
+        "note": null
+      },
+      "evidence_requirement": "A document statement or estimate giving the system size (KSLOC or an equivalent size measure converted to KSLOC).",
+      "mitigation_ids": [
+        "MIT-R01-MIT",
+        "MIT-R01-MON",
+        "MIT-R01-MAN"
+      ],
+      "sources": [
+        "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R01",
+        "Software_Project_Risk_DATASET.xlsx > Risk_Assessment_Rules > Product Size Risk"
+      ],
+      "review_status": "seed_pending_review"
+    },
+    {
+      "risk_id": "R02",
+      "title": "High product complexity",
+      "category_code": "TE",
+      "category": "Technology",
+      "pressman_category": "TE",
+      "description": "CPLX rated High or Very High: high complexity increases defect injection rate",
+      "risk_event": "Defect injection and implementation difficulty rise because product complexity is rated High or Very High.",
+      "potential_impacts": [
+        "Higher defect-injection rate",
+        "Greater implementation difficulty"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R02-1",
+          "label": "Product complexity (CPLX) is High or Very High",
+          "indicator_type": "product_complexity",
+          "operator": ">=",
+          "threshold": 4,
+          "role": "primary"
+        }
+      ],
+      "scoring": {
+        "metric_indicator": "product_complexity",
+        "rmmm_impact": 3,
+        "bands": [
+          {
+            "lower": null,
+            "upper": 2,
+            "probability": 0.3,
+            "impact": 1,
+            "label": "CPLX 1 (Very Low)"
+          },
+          {
+            "lower": 2,
+            "upper": 3,
+            "probability": 0.4,
+            "impact": 1,
+            "label": "CPLX 2 (Low)"
+          },
+          {
+            "lower": 3,
+            "upper": 4,
+            "probability": 0.5,
+            "impact": 2,
+            "label": "CPLX 3 (Nominal)"
+          },
+          {
+            "lower": 4,
+            "upper": 5,
+            "probability": 0.65,
+            "impact": 3,
+            "label": "CPLX 4 (High)"
+          },
+          {
+            "lower": 5,
+            "upper": null,
+            "probability": 0.8,
+            "impact": 4,
+            "label": "CPLX 5 (Very High)"
+          }
+        ],
+        "likelihood_basis": "band_table",
+        "note": null
+      },
+      "evidence_requirement": "A document statement from which a COCOMO II product-complexity rating (1-5) can be read.",
+      "mitigation_ids": [
+        "MIT-R02-MIT",
+        "MIT-R02-MON",
+        "MIT-R02-MAN"
+      ],
+      "sources": [
+        "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R02",
+        "Software_Project_Risk_DATASET.xlsx > Risk_Assessment_Rules > Technology Risk"
+      ],
+      "review_status": "seed_pending_review"
+    },
+    {
+      "risk_id": "R03",
+      "title": "Requirements volatility",
+      "category_code": "CU",
+      "category": "Customer",
+      "pressman_category": "CU",
+      "description": "Requirements_Change_Count >= 10: scope creep from customer changes",
+      "risk_event": "Scope creep and re-estimation occur because many requirement changes have been approved.",
+      "potential_impacts": [
+        "Scope creep",
+        "Re-estimation and re-design"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R03-1",
+          "label": "10 or more approved requirement change requests",
+          "indicator_type": "requirements_change_count",
+          "operator": ">=",
+          "threshold": 10,
+          "role": "primary"
+        }
+      ],
+      "scoring": {
+        "metric_indicator": "requirements_change_count",
+        "rmmm_impact": 4,
+        "bands": [
+          {
+            "lower": null,
+            "upper": 4,
+            "probability": 0.25,
+            "impact": 1,
+            "label": "0-3 change requests"
+          },
+          {
+            "lower": 4,
+            "upper": 7,
+            "probability": 0.45,
+            "impact": 2,
+            "label": "4-6 change requests"
+          },
+          {
+            "lower": 7,
+            "upper": 10,
+            "probability": 0.65,
+            "impact": 3,
+            "label": "7-9 change requests"
+          },
+          {
+            "lower": 10,
+            "upper": null,
+            "probability": 0.85,
+            "impact": 4,
+            "label": ">= 10 change requests"
+          }
+        ],
+        "likelihood_basis": "band_table",
+        "note": null
+      },
+      "evidence_requirement": "A change log, change-control record or statement giving the number of approved requirement change requests.",
+      "mitigation_ids": [
+        "MIT-R03-MIT",
+        "MIT-R03-MON",
+        "MIT-R03-MAN"
+      ],
+      "sources": [
+        "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R03",
+        "Software_Project_Risk_DATASET.xlsx > Risk_Assessment_Rules > Customer Risk"
+      ],
+      "review_status": "seed_pending_review"
+    },
+    {
+      "risk_id": "R04",
+      "title": "Severe schedule compression",
+      "category_code": "PR",
+      "category": "Process",
+      "pressman_category": "PR",
+      "description": "Schedule_Pressure_Index >= 1.8: severe compression vs. COCOMO II TDEV estimate",
+      "risk_event": "Delivery is threatened because the allocated duration is far shorter than the COCOMO II estimate.",
+      "potential_impacts": [
+        "Threat to successful delivery"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R04-1",
+          "label": "Schedule pressure index is 1.8 or more",
+          "indicator_type": "schedule_pressure_index",
+          "operator": ">=",
+          "threshold": 1.8,
+          "role": "primary"
+        }
+      ],
+      "scoring": {
+        "metric_indicator": "schedule_pressure_index",
+        "rmmm_impact": 4,
+        "bands": [
+          {
+            "lower": null,
+            "upper": 1.0,
+            "probability": 0.2,
+            "impact": 1,
+            "label": "SPI < 1.0"
+          },
+          {
+            "lower": 1.0,
+            "upper": 1.3,
+            "probability": 0.45,
+            "impact": 2,
+            "label": "SPI 1.0 to < 1.3"
+          },
+          {
+            "lower": 1.3,
+            "upper": 1.8,
+            "probability": 0.7,
+            "impact": 3,
+            "label": "SPI 1.3 to < 1.8"
+          },
+          {
+            "lower": 1.8,
+            "upper": null,
+            "probability": 0.9,
+            "impact": 4,
+            "label": "SPI >= 1.8"
+          }
+        ],
+        "likelihood_basis": "band_table",
+        "note": null
+      },
+      "evidence_requirement": "A schedule-pressure ratio, or the data needed to state it (estimated effort and allocated duration).",
+      "mitigation_ids": [
+        "MIT-R04-MIT",
+        "MIT-R04-MON",
+        "MIT-R04-MAN"
+      ],
+      "sources": [
+        "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R04",
+        "Software_Project_Risk_DATASET.xlsx > Risk_Assessment_Rules > Process Risk"
+      ],
+      "review_status": "seed_pending_review"
+    },
+    {
+      "risk_id": "R05",
+      "title": "Low team capability",
+      "category_code": "ST",
+      "category": "Staff",
+      "pressman_category": "ST",
+      "description": "Capability_Index = Low (ACAP/PCAP below nominal)",
+      "risk_event": "Defect injection and rework rise because analyst/programmer capability is Low.",
+      "potential_impacts": [
+        "Higher defect injection",
+        "More rework"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R05-1",
+          "label": "Team capability is Low",
+          "indicator_type": "capability_index",
+          "operator": "==",
+          "threshold": 1,
+          "role": "primary"
+        },
+        {
+          "factor_id": "F-R05-2",
+          "label": "Team size is outside the 5-9 range",
+          "indicator_type": "team_size",
+          "operator": "outside",
+          "threshold": [
+            5,
+            9
+          ],
+          "role": "corroborating",
+          "source": "Column_Dictionary: Team_Size (Brooks 1995, optimal 5-9)"
+        }
+      ],
+      "scoring": {
+        "metric_indicator": "capability_index",
+        "rmmm_impact": 3,
+        "bands": [
+          {
+            "lower": null,
+            "upper": 2,
+            "probability": 0.75,
+            "impact": 3,
+            "label": "Capability Low"
+          },
+          {
+            "lower": 2,
+            "upper": 3,
+            "probability": 0.45,
+            "impact": 2,
+            "label": "Capability Medium"
+          },
+          {
+            "lower": 3,
+            "upper": null,
+            "probability": 0.2,
+            "impact": 1,
+            "label": "Capability High"
+          }
+        ],
+        "likelihood_basis": "band_table",
+        "note": null
+      },
+      "evidence_requirement": "A document statement from which the team's analyst/programmer capability level (Low/Medium/High) can be read.",
+      "mitigation_ids": [
+        "MIT-R05-MIT",
+        "MIT-R05-MON",
+        "MIT-R05-MAN"
+      ],
+      "sources": [
+        "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R05",
+        "Software_Project_Risk_DATASET.xlsx > Risk_Assessment_Rules > Staff Risk"
+      ],
+      "review_status": "seed_pending_review"
+    },
+    {
+      "risk_id": "R06",
+      "title": "Defect density out of control",
+      "category_code": "QL",
+      "category": "Quality",
+      "pressman_category": "QL",
+      "description": "Defect_Density >= 18/KLOC: quality out of control",
+      "risk_event": "Product quality is not under control because the defect density is very high.",
+      "potential_impacts": [
+        "Product quality crisis"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R06-1",
+          "label": "Defect density is 18 defects/KLOC or more",
+          "indicator_type": "defect_density",
+          "operator": ">=",
+          "threshold": 18,
+          "role": "primary"
+        }
+      ],
+      "scoring": {
+        "metric_indicator": "defect_density",
+        "rmmm_impact": 4,
+        "bands": [
+          {
+            "lower": null,
+            "upper": 5,
+            "probability": 0.2,
+            "impact": 1,
+            "label": "< 5 defects/KLOC"
+          },
+          {
+            "lower": 5,
+            "upper": 10,
+            "probability": 0.45,
+            "impact": 2,
+            "label": "5 to < 10 defects/KLOC"
+          },
+          {
+            "lower": 10,
+            "upper": 18,
+            "probability": 0.7,
+            "impact": 3,
+            "label": "10 to < 18 defects/KLOC"
+          },
+          {
+            "lower": 18,
+            "upper": null,
+            "probability": 0.9,
+            "impact": 4,
+            "label": ">= 18 defects/KLOC"
+          }
+        ],
+        "likelihood_basis": "band_table",
+        "note": null
+      },
+      "evidence_requirement": "Defect-tracker totals, or a stated defect density, together with the system size.",
+      "mitigation_ids": [
+        "MIT-R06-MIT",
+        "MIT-R06-MON",
+        "MIT-R06-MAN"
+      ],
+      "sources": [
+        "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R06",
+        "Software_Project_Risk_DATASET.xlsx > Risk_Assessment_Rules > Quality Risk"
+      ],
+      "review_status": "seed_pending_review"
+    },
+    {
+      "risk_id": "R07",
+      "title": "Defect backlog accumulating",
+      "category_code": "PR",
+      "category": "Process",
+      "pressman_category": "PR",
+      "description": "Defect_Resolution_Rate < 40%: defect backlog accumulating",
+      "risk_event": "A defect backlog accumulates because the defect resolution rate is low.",
+      "potential_impacts": [
+        "Quality-backlog accumulation",
+        "Process-breakdown signal"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R07-1",
+          "label": "Defect resolution rate is below 40%",
+          "indicator_type": "defect_resolution_rate",
+          "operator": "<",
+          "threshold": 40,
+          "role": "primary"
+        }
+      ],
+      "scoring": {
+        "metric_indicator": "defect_resolution_rate",
+        "rmmm_impact": 3,
+        "bands": null,
+        "likelihood_basis": "none_defined",
+        "note": "The workbook defines an impact for this risk (Risk_Table_RMMM) but no probability rule, so likelihood must be supplied by a reviewer."
+      },
+      "evidence_requirement": "Resolved and total defect counts (or a stated resolution rate) at a project milestone.",
+      "mitigation_ids": [
+        "MIT-R07-MIT",
+        "MIT-R07-MON",
+        "MIT-R07-MAN"
+      ],
+      "sources": [
+        "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R07"
+      ],
+      "review_status": "seed_pending_review"
+    },
+    {
+      "risk_id": "R08",
+      "title": "Increasing defect trend",
+      "category_code": "PR",
+      "category": "Process",
+      "pressman_category": "PR",
+      "description": "Defect_Trend = Increasing for 2+ consecutive periods",
+      "risk_event": "Quality is not under control because the defect count keeps rising from one period to the next.",
+      "potential_impacts": [
+        "Escalating defect counts",
+        "Process-breakdown signal"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R08-1",
+          "label": "Defect trend is Increasing",
+          "indicator_type": "defect_trend",
+          "operator": "==",
+          "threshold": 3,
+          "role": "primary"
+        },
+        {
+          "factor_id": "F-R08-2",
+          "label": "Defect count rose in 2 or more consecutive periods",
+          "indicator_type": "defect_increase_consecutive_periods",
+          "operator": ">=",
+          "threshold": 2,
+          "role": "confirming"
+        }
+      ],
+      "scoring": {
+        "metric_indicator": "defect_trend",
+        "rmmm_impact": 3,
+        "bands": null,
+        "likelihood_basis": "none_defined",
+        "note": "The workbook defines an impact for this risk (Risk_Table_RMMM) but no probability rule, so likelihood must be supplied by a reviewer."
+      },
+      "evidence_requirement": "Defect counts for at least two consecutive reporting periods.",
+      "mitigation_ids": [
+        "MIT-R08-MIT",
+        "MIT-R08-MON",
+        "MIT-R08-MAN"
+      ],
+      "sources": [
+        "Software_Project_Risk_DATASET.xlsx > Risk_Table_RMMM > R08"
+      ],
+      "review_status": "seed_pending_review"
+    }
+  ]
+}

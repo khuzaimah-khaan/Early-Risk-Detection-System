@@ -1,0 +1,58 @@
+{
+  "scoring_rule_version": "sr-0.1.0-proposed",
+  "scale": {
+    "min": 1,
+    "max": 5
+  },
+  "likelihood_from_probability": {
+    "method": "equal_width_bins",
+    "edges": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "note": "PROPOSED conversion of the workbook's band probabilities (0.20-0.90) to a 1-5 likelihood: p<=0.2->1, <=0.4->2, <=0.6->3, <=0.8->4, >0.8->5. Not approved."
+  },
+  "impact_map": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4
+  },
+  "impact_map_note": "Workbook impact levels 1-4 are used as-is on the 1-5 scale (level 5 is not produced by any source rule).",
+  "bands": {
+    "approved": false,
+    "approved_by": null,
+    "approved_on": null,
+    "note": "Bands proposed in the team work plan; they require supervisor/team approval before being treated as final.",
+    "ranges": [
+      {
+        "label": "Low",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "label": "Medium",
+        "min": 5,
+        "max": 9
+      },
+      {
+        "label": "High",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "label": "Critical",
+        "min": 16,
+        "max": 25
+      }
+    ]
+  },
+  "allow_provisional_levels": true,
+  "evidence": {
+    "min_extraction_confidence": 0.5,
+    "require_evidence_reference": true,
+    "note": "Default confidence gate is a placeholder to be agreed with Tayyaba; confidence only gates review and never enters the score."
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "taxonomy": "SEI Software Development Risk Taxonomy",
+  "reference": "Carr, Konda, Monarch, Ulrich, Walker. Taxonomy-Based Risk Identification. CMU/SEI-93-TR-006, 1993.",
+  "verification_status": "verified_secondary_sei_source",
+  "verified_against": "B. Gallagher, 'A Taxonomy of Operational Risks', NDIA 2005 (SEI/CMU), Development Taxonomy slide: https://ndia.dtic.mil/wp-content/uploads/2005/systems/tuesday/gallagher.pdf",
+  "verification_note": "Primary report PDF (sei.cmu.edu) blocks automated access; re-verify against the primary report before the final thesis.",
+  "classes": [
+    {
+      "id": "A",
+      "name": "Product Engineering",
+      "elements": [
+        {
+          "id": "A.1",
+          "name": "Requirements",
+          "attributes": [
+            {
+              "id": "A.1.a",
+              "name": "Stability"
+            },
+            {
+              "id": "A.1.b",
+              "name": "Completeness"
+            },
+            {
+              "id": "A.1.c",
+              "name": "Clarity"
+            },
+            {
+              "id": "A.1.d",
+              "name": "Validity"
+            },
+            {
+              "id": "A.1.e",
+              "name": "Feasibility"
+            },
+            {
+              "id": "A.1.f",
+              "name": "Precedent"
+            },
+            {
+              "id": "A.1.g",
+              "name": "Scale"
+            }
+          ]
+        },
+        {
+          "id": "A.2",
+          "name": "Design",
+          "attributes": [
+            {
+              "id": "A.2.a",
+              "name": "Functionality"
+            },
+            {
+              "id": "A.2.b",
+              "name": "Difficulty"
+            },
+            {
+              "id": "A.2.c",
+              "name": "Interfaces"
+            },
+            {
+              "id": "A.2.d",
+              "name": "Performance"
+            },
+            {
+              "id": "A.2.e",
+              "name": "Testability"
+            },
+            {
+              "id": "A.2.f",
+              "name": "Hardware Constraints"
+            },
+            {
+              "id": "A.2.g",
+              "name": "Non-Developmental Software"
+            }
+          ]
+        },
+        {
+          "id": "A.3",
+          "name": "Code and Unit Test",
+          "attributes": [
+            {
+              "id": "A.3.a",
+              "name": "Feasibility"
+            },
+            {
+              "id": "A.3.b",
+              "name": "Testing"
+            },
+            {
+              "id": "A.3.c",
+              "name": "Coding/Implementation"
+            }
+          ]
+        },
+        {
+          "id": "A.4",
+          "name": "Integration and Test",
+          "attributes": [
+            {
+              "id": "A.4.a",
+              "name": "Environment"
+            },
+            {
+              "id": "A.4.b",
+              "name": "Product"
+            },
+            {
+              "id": "A.4.c",
+              "name": "System"
+            }
+          ]
+        },
+        {
+          "id": "A.5",
+          "name": "Engineering Specialties",
+          "attributes": [
+            {
+              "id": "A.5.a",
+              "name": "Maintainability"
+            },
+            {
+              "id": "A.5.b",
+              "name": "Reliability"
+            },
+            {
+              "id": "A.5.c",
+              "name": "Safety"
+            },
+            {
+              "id": "A.5.d",
+              "name": "Security"
+            },
+            {
+              "id": "A.5.e",
+              "name": "Human Factors"
+            },
+            {
+              "id": "A.5.f",
+              "name": "Specifications"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Development Environment",
+      "elements": [
+        {
+          "id": "B.1",
+          "name": "Development Process",
+          "attributes": [
+            {
+              "id": "B.1.a",
+              "name": "Formality"
+            },
+            {
+              "id": "B.1.b",
+              "name": "Suitability"
+            },
+            {
+              "id": "B.1.c",
+              "name": "Process Control"
+            },
+            {
+              "id": "B.1.d",
+              "name": "Familiarity"
+            },
+            {
+              "id": "B.1.e",
+              "name": "Product Control"
+            }
+          ]
+        },
+        {
+          "id": "B.2",
+          "name": "Development System",
+          "attributes": [
+            {
+              "id": "B.2.a",
+              "name": "Capacity"
+            },
+            {
+              "id": "B.2.b",
+              "name": "Suitability"
+            },
+            {
+              "id": "B.2.c",
+              "name": "Usability"
+            },
+            {
+              "id": "B.2.d",
+              "name": "Familiarity"
+            },
+            {
+              "id": "B.2.e",
+              "name": "Reliability"
+            },
+            {
+              "id": "B.2.f",
+              "name": "System Support"
+            },
+            {
+              "id": "B.2.g",
+              "name": "Deliverability"
+            }
+          ]
+        },
+        {
+          "id": "B.3",
+          "name": "Management Process",
+          "attributes": [
+            {
+              "id": "B.3.a",
+              "name": "Planning"
+            },
+            {
+              "id": "B.3.b",
+              "name": "Project Organization"
+            },
+            {
+              "id": "B.3.c",
+              "name": "Management Experience"
+            },
+            {
+              "id": "B.3.d",
+              "name": "Program Interfaces"
+            }
+          ]
+        },
+        {
+          "id": "B.4",
+          "name": "Management Methods",
+          "attributes": [
+            {
+              "id": "B.4.a",
+              "name": "Monitoring"
+            },
+            {
+              "id": "B.4.b",
+              "name": "Personnel Management"
+            },
+            {
+              "id": "B.4.c",
+              "name": "Quality Assurance"
+            },
+            {
+              "id": "B.4.d",
+              "name": "Configuration Management"
+            }
+          ]
+        },
+        {
+          "id": "B.5",
+          "name": "Work Environment",
+          "attributes": [
+            {
+              "id": "B.5.a",
+              "name": "Quality Attitude"
+            },
+            {
+              "id": "B.5.b",
+              "name": "Cooperation"
+            },
+            {
+              "id": "B.5.c",
+              "name": "Communication"
+            },
+            {
+              "id": "B.5.d",
+              "name": "Morale"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Program Constraints",
+      "elements": [
+        {
+          "id": "C.1",
+          "name": "Resources",
+          "attributes": [
+            {
+              "id": "C.1.a",
+              "name": "Schedule"
+            },
+            {
+              "id": "C.1.b",
+              "name": "Staff"
+            },
+            {
+              "id": "C.1.c",
+              "name": "Budget"
+            },
+            {
+              "id": "C.1.d",
+              "name": "Facilities"
+            }
+          ]
+        },
+        {
+          "id": "C.2",
+          "name": "Contract",
+          "attributes": [
+            {
+              "id": "C.2.a",
+              "name": "Type of Contract"
+            },
+            {
+              "id": "C.2.b",
+              "name": "Restrictions"
+            },
+            {
+              "id": "C.2.c",
+              "name": "Dependencies"
+            }
+          ]
+        },
+        {
+          "id": "C.3",
+          "name": "Program Interfaces",
+          "attributes": [
+            {
+              "id": "C.3.a",
+              "name": "Customer"
+            },
+            {
+              "id": "C.3.b",
+              "name": "Associate Contractors"
+            },
+            {
+              "id": "C.3.c",
+              "name": "Subcontractors"
+            },
+            {
+              "id": "C.3.d",
+              "name": "Prime Contractor"
+            },
+            {
+              "id": "C.3.e",
+              "name": "Corporate Management"
+            },
+            {
+              "id": "C.3.f",
+              "name": "Vendors"
+            },
+            {
+              "id": "C.3.g",
+              "name": "Politics"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

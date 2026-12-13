@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0",
+  "kb_version": "kb-0.1.0",
+  "actions": [
+    {
+      "action_id": "MIT-R01-MIT",
+      "risk_id": "R01",
+      "kind": "mitigation",
+      "text": "Decompose into subsystems (Pressman modular decomposition); re-estimate effort with COCOMO II after decomposition.",
+      "monitoring_indicator": "KSLOC growth vs. estimate at each phase gate; trigger if actual > 120% of estimate",
+      "linked_factor_ids": [
+        "F-R01-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R01"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R01-MON",
+      "risk_id": "R01",
+      "kind": "monitoring",
+      "text": "Track KSLOC growth at each phase gate.",
+      "monitoring_indicator": "KSLOC growth vs. estimate at each phase gate; trigger if actual > 120% of estimate",
+      "linked_factor_ids": [
+        "F-R01-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R01"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R01-MAN",
+      "risk_id": "R01",
+      "kind": "management",
+      "text": "Allocate 15% schedule reserve for integration; consider incremental delivery.",
+      "monitoring_indicator": "KSLOC growth vs. estimate at each phase gate; trigger if actual > 120% of estimate",
+      "linked_factor_ids": [
+        "F-R01-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R01"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R02-MIT",
+      "risk_id": "R02",
+      "kind": "mitigation",
+      "text": "Formal design reviews (Pressman technical review); use design patterns to reduce architectural complexity.",
+      "monitoring_indicator": "Re-rate CPLX at each design-phase change",
+      "linked_factor_ids": [
+        "F-R02-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R02"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R02-MON",
+      "risk_id": "R02",
+      "kind": "monitoring",
+      "text": "Re-rate CPLX if architecture changes.",
+      "monitoring_indicator": "Re-rate CPLX at each design-phase change",
+      "linked_factor_ids": [
+        "F-R02-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R02"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R02-MAN",
+      "risk_id": "R02",
+      "kind": "management",
+      "text": "Add specialist developers for high-CPLX modules; budget 20% extra testing time.",
+      "monitoring_indicator": "Re-rate CPLX at each design-phase change",
+      "linked_factor_ids": [
+        "F-R02-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R02"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R03-MIT",
+      "risk_id": "R03",
+      "kind": "mitigation",
+      "text": "Freeze requirements at sprint -3; require CCB approval for all CRs; re-estimate each CR's impact with COCOMO II.",
+      "monitoring_indicator": "CR rate per week; trigger if >2/week or count > 10",
+      "linked_factor_ids": [
+        "F-R03-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R03"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R03-MON",
+      "risk_id": "R03",
+      "kind": "monitoring",
+      "text": "Count CRs per week.",
+      "monitoring_indicator": "CR rate per week; trigger if >2/week or count > 10",
+      "linked_factor_ids": [
+        "F-R03-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R03"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R03-MAN",
+      "risk_id": "R03",
+      "kind": "management",
+      "text": "Defer low-priority CRs to next release; renegotiate effort/cost for accepted CRs.",
+      "monitoring_indicator": "CR rate per week; trigger if >2/week or count > 10",
+      "linked_factor_ids": [
+        "F-R03-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R03"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R04-MIT",
+      "risk_id": "R04",
+      "kind": "mitigation",
+      "text": "Negotiate deadline using COCOMO II TDEV as evidence; reduce scope for a fixed date; add schedule reserve = 20% of PM.",
+      "monitoring_indicator": "Recalculate SPI each sprint; trigger at SPI > 1.5-1.8",
+      "linked_factor_ids": [
+        "F-R04-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R04"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R04-MON",
+      "risk_id": "R04",
+      "kind": "monitoring",
+      "text": "Recalculate SPI at each sprint.",
+      "monitoring_indicator": "Recalculate SPI each sprint; trigger at SPI > 1.5-1.8",
+      "linked_factor_ids": [
+        "F-R04-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R04"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R04-MAN",
+      "risk_id": "R04",
+      "kind": "management",
+      "text": "Invoke scope renegotiation with stakeholders; parallel-track independent modules.",
+      "monitoring_indicator": "Recalculate SPI each sprint; trigger at SPI > 1.5-1.8",
+      "linked_factor_ids": [
+        "F-R04-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R04"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R05-MIT",
+      "risk_id": "R05",
+      "kind": "mitigation",
+      "text": "Assign senior developers to highest-CPLX modules; re-assess ACAP/PCAP after 2 sprints.",
+      "monitoring_indicator": "Defect-injection rate per developer; trigger if >50% above team average",
+      "linked_factor_ids": [
+        "F-R05-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R05"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R05-MON",
+      "risk_id": "R05",
+      "kind": "monitoring",
+      "text": "Track defect injection per developer.",
+      "monitoring_indicator": "Defect-injection rate per developer; trigger if >50% above team average",
+      "linked_factor_ids": [
+        "F-R05-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R05"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R05-MAN",
+      "risk_id": "R05",
+      "kind": "management",
+      "text": "Provide targeted training; re-assign tasks if mismatch persists.",
+      "monitoring_indicator": "Defect-injection rate per developer; trigger if >50% above team average",
+      "linked_factor_ids": [
+        "F-R05-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R05"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R06-MIT",
+      "risk_id": "R06",
+      "kind": "mitigation",
+      "text": "Peer code review and static analysis before testing (Jones, 2012: reviews cut defect density 60-80%).",
+      "monitoring_indicator": "Recalculate density each sprint boundary; trigger at >=18/KLOC",
+      "linked_factor_ids": [
+        "F-R06-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R06"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R06-MON",
+      "risk_id": "R06",
+      "kind": "monitoring",
+      "text": "Density at each sprint boundary.",
+      "monitoring_indicator": "Recalculate density each sprint boundary; trigger at >=18/KLOC",
+      "linked_factor_ids": [
+        "F-R06-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R06"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R06-MAN",
+      "risk_id": "R06",
+      "kind": "management",
+      "text": "Pause new features; focus sprint on defect resolution until density < 10/KLOC.",
+      "monitoring_indicator": "Recalculate density each sprint boundary; trigger at >=18/KLOC",
+      "linked_factor_ids": [
+        "F-R06-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R06"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R07-MIT",
+      "risk_id": "R07",
+      "kind": "mitigation",
+      "text": "Dedicated bug-fix developers from project start; no new features until DRR > 60%.",
+      "monitoring_indicator": "Recalculate DRR each sprint review; trigger at DRR<40%",
+      "linked_factor_ids": [
+        "F-R07-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R07"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R07-MON",
+      "risk_id": "R07",
+      "kind": "monitoring",
+      "text": "DRR at each sprint review.",
+      "monitoring_indicator": "Recalculate DRR each sprint review; trigger at DRR<40%",
+      "linked_factor_ids": [
+        "F-R07-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R07"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R07-MAN",
+      "risk_id": "R07",
+      "kind": "management",
+      "text": "Escalate to PM if DRR < 25%; consider a quality-gate release hold.",
+      "monitoring_indicator": "Recalculate DRR each sprint review; trigger at DRR<40%",
+      "linked_factor_ids": [
+        "F-R07-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R07"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R08-MIT",
+      "risk_id": "R08",
+      "kind": "mitigation",
+      "text": "Treat a 2-period rise as a process-breakdown signal, not noise; initiate root-cause analysis.",
+      "monitoring_indicator": "Compare defect count period N vs N-1; trigger at 2 consecutive rises >=10%",
+      "linked_factor_ids": [
+        "F-R08-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R08"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R08-MON",
+      "risk_id": "R08",
+      "kind": "monitoring",
+      "text": "Compare defect counts each period.",
+      "monitoring_indicator": "Compare defect count period N vs N-1; trigger at 2 consecutive rises >=10%",
+      "linked_factor_ids": [
+        "F-R08-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R08"
+      },
+      "review_status": "seed_pending_review"
+    },
+    {
+      "action_id": "MIT-R08-MAN",
+      "risk_id": "R08",
+      "kind": "management",
+      "text": "Emergency technical review; suspend changes to the most-defective modules.",
+      "monitoring_indicator": "Compare defect count period N vs N-1; trigger at 2 consecutive rises >=10%",
+      "linked_factor_ids": [
+        "F-R08-1"
+      ],
+      "applicable_phases": null,
+      "applicable_methodologies": null,
+      "applicability_note": "Phase/methodology applicability is not specified in the source workbook.",
+      "source": {
+        "document": "Software_Project_Risk_DATASET.xlsx",
+        "sheet": "Risk_Table_RMMM",
+        "row": "R08"
+      },
+      "review_status": "seed_pending_review"
+    }
+  ]
+}

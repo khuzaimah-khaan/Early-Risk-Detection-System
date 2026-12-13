@@ -1,0 +1,426 @@
+{
+  "generated_on": "2026-12-13",
+  "dataset": "Software_Project_Risk_DATASET.xlsx",
+  "structure": {
+    "rows": 1500,
+    "columns": 15,
+    "dtypes": {
+      "Project_ID": "int64",
+      "KSLOC": "float64",
+      "CPLX": "int64",
+      "Effort_PM": "float64",
+      "Duration_Months": "float64",
+      "Capability_Index": "int64",
+      "Requirements_Change_Count": "int64",
+      "Schedule_Pressure_Index": "float64",
+      "Team_Size": "int64",
+      "Defect_Count": "int64",
+      "Defect_Density": "float64",
+      "Defect_Resolution_Rate": "float64",
+      "Defect_Trend": "int64",
+      "Risk_Level": "int64",
+      "Risk_Label": "str"
+    },
+    "missing_values_total": 0,
+    "missing_by_column": {},
+    "duplicate_rows": 0,
+    "duplicate_project_ids": 0,
+    "label_counts": {
+      "Low": 501,
+      "High": 500,
+      "Medium": 499
+    },
+    "label_level_consistent": true,
+    "feature_summary": {
+      "KSLOC": {
+        "min": 1.1,
+        "25%": 35.1,
+        "50%": 64.3,
+        "75%": 102.625,
+        "max": 149.8,
+        "mean": 71.045,
+        "std": 43.728
+      },
+      "CPLX": {
+        "min": 1.0,
+        "25%": 3.0,
+        "50%": 3.0,
+        "75%": 4.0,
+        "max": 5.0,
+        "mean": 3.257,
+        "std": 1.141
+      },
+      "Effort_PM": {
+        "min": 2.4,
+        "25%": 149.325,
+        "50%": 295.7,
+        "75%": 527.15,
+        "max": 1522.8,
+        "mean": 362.271,
+        "std": 269.887
+      },
+      "Duration_Months": {
+        "min": 2.71,
+        "25%": 8.028,
+        "50%": 10.805,
+        "75%": 15.1,
+        "max": 33.46,
+        "mean": 12.042,
+        "std": 5.355
+      },
+      "Capability_Index": {
+        "min": 1.0,
+        "25%": 1.0,
+        "50%": 2.0,
+        "75%": 2.0,
+        "max": 3.0,
+        "mean": 1.932,
+        "std": 0.736
+      },
+      "Requirements_Change_Count": {
+        "min": 0.0,
+        "25%": 4.0,
+        "50%": 6.0,
+        "75%": 7.0,
+        "max": 18.0,
+        "mean": 6.021,
+        "std": 2.433
+      },
+      "Schedule_Pressure_Index": {
+        "min": 0.7,
+        "25%": 1.2,
+        "50%": 1.6,
+        "75%": 2.16,
+        "max": 2.5,
+        "mean": 1.674,
+        "std": 0.55
+      },
+      "Team_Size": {
+        "min": 3.0,
+        "25%": 6.0,
+        "50%": 9.0,
+        "75%": 12.0,
+        "max": 15.0,
+        "mean": 8.976,
+        "std": 3.637
+      },
+      "Defect_Count": {
+        "min": 3.0,
+        "25%": 182.0,
+        "50%": 424.5,
+        "75%": 802.0,
+        "max": 3948.0,
+        "mean": 599.105,
+        "std": 572.07
+      },
+      "Defect_Density": {
+        "min": 1.01,
+        "25%": 4.445,
+        "50%": 6.97,
+        "75%": 10.945,
+        "max": 26.94,
+        "mean": 8.299,
+        "std": 5.373
+      },
+      "Defect_Resolution_Rate": {
+        "min": 10.6,
+        "25%": 54.2,
+        "50%": 68.6,
+        "75%": 80.7,
+        "max": 99.6,
+        "mean": 66.373,
+        "std": 18.497
+      },
+      "Defect_Trend": {
+        "min": 1.0,
+        "25%": 1.0,
+        "50%": 2.0,
+        "75%": 3.0,
+        "max": 3.0,
+        "mean": 2.021,
+        "std": 0.765
+      }
+    }
+  },
+  "domain_validity": {
+    "out_of_domain_rows": {
+      "CPLX": 0,
+      "Capability_Index": 0,
+      "Defect_Trend": 0,
+      "Risk_Level": 0,
+      "Defect_Resolution_Rate": 0,
+      "Requirements_Change_Count": 0,
+      "Team_Size": 0,
+      "KSLOC": 0,
+      "Defect_Count": 0
+    },
+    "non_integer_rows": {
+      "CPLX": 0,
+      "Capability_Index": 0,
+      "Defect_Trend": 0,
+      "Requirements_Change_Count": 0,
+      "Team_Size": 0,
+      "Defect_Count": 0
+    },
+    "all_valid": true
+  },
+  "derived_fields": {
+    "Defect_Density == Defect_Count / KSLOC": {
+      "max_abs_diff": 0.005,
+      "rows_within_0.01": 1500
+    },
+    "Duration_Months == ROUND(3.67 * Effort_PM^0.28 / SPI, 2)": {
+      "exact_matches": 1500,
+      "max_abs_diff": 0.0
+    },
+    "Effort_PM ~ 2.94 * KSLOC^1.10 * EAF(CPLX) * EAF(Capability)": {
+      "median_relative_error": 0.0759,
+      "rows_within_1pct": 95,
+      "rows_within_5pct": 477
+    },
+    "interpretation": "Defect_Density (= Defect_Count / KSLOC) and Duration_Months (= 3.67 * Effort_PM^0.28 / SPI) are exact derivations, so Effort_PM and Duration_Months together determine Schedule_Pressure_Index, which is label-defining. Effort_PM only roughly follows the COCOMO II formula with the assumed EAF multipliers (see error above); it is not an exact derivation."
+  },
+  "label_generation": {
+    "label_defining_features": [
+      "KSLOC",
+      "CPLX",
+      "Requirements_Change_Count",
+      "Schedule_Pressure_Index",
+      "Capability_Index",
+      "Defect_Density"
+    ],
+    "category_weights": {
+      "PS": 0.18,
+      "TE": 0.14,
+      "CU": 0.2,
+      "PR": 0.24,
+      "ST": 0.1,
+      "QL": 0.14
+    },
+    "percentile_thresholds": [
+      1.353,
+      1.7553
+    ],
+    "per_category_check_vs_workbook_sheet": {
+      "R01": {
+        "probability_mismatch_vs_workbook": 0,
+        "impact_mismatch_vs_workbook": 0
+      },
+      "R02": {
+        "probability_mismatch_vs_workbook": 0,
+        "impact_mismatch_vs_workbook": 0
+      },
+      "R03": {
+        "probability_mismatch_vs_workbook": 0,
+        "impact_mismatch_vs_workbook": 0
+      },
+      "R04": {
+        "probability_mismatch_vs_workbook": 0,
+        "impact_mismatch_vs_workbook": 0
+      },
+      "R05": {
+        "probability_mismatch_vs_workbook": 0,
+        "impact_mismatch_vs_workbook": 0
+      },
+      "R06": {
+        "probability_mismatch_vs_workbook": 0,
+        "impact_mismatch_vs_workbook": 0
+      }
+    },
+    "overall_score_max_abs_diff_vs_workbook": 0.0,
+    "labels_reproduced": 1500,
+    "labels_total": 1500,
+    "label_reproduction_rate": 1.0,
+    "conclusion": "Risk_Label is a deterministic, percentile-thresholded function of six feature columns. It is a synthetic rule-derived target, not an observed project outcome."
+  },
+  "leakage_experiment": {
+    "protocol": "stratified 80/20 split, random_state=42; DecisionTree(random_state=42) and scaled LogisticRegression; metrics from risk_engine.evaluation_metrics",
+    "results": {
+      "A_all_12_features (as in ML_Model notebook)": {
+        "DecisionTree": {
+          "accuracy": 0.8,
+          "macro_f1": 0.8001,
+          "confusion_matrix": [
+            [
+              81,
+              19,
+              0
+            ],
+            [
+              16,
+              71,
+              13
+            ],
+            [
+              1,
+              11,
+              88
+            ]
+          ]
+        },
+        "LogisticRegression": {
+          "accuracy": 0.88,
+          "macro_f1": 0.8804,
+          "confusion_matrix": [
+            [
+              91,
+              9,
+              0
+            ],
+            [
+              11,
+              83,
+              6
+            ],
+            [
+              0,
+              10,
+              90
+            ]
+          ]
+        }
+      },
+      "B_six_label_defining_features": {
+        "DecisionTree": {
+          "accuracy": 0.8367,
+          "macro_f1": 0.835,
+          "confusion_matrix": [
+            [
+              89,
+              10,
+              1
+            ],
+            [
+              16,
+              72,
+              12
+            ],
+            [
+              0,
+              10,
+              90
+            ]
+          ]
+        },
+        "LogisticRegression": {
+          "accuracy": 0.8667,
+          "macro_f1": 0.8653,
+          "confusion_matrix": [
+            [
+              92,
+              8,
+              0
+            ],
+            [
+              10,
+              76,
+              14
+            ],
+            [
+              0,
+              8,
+              92
+            ]
+          ]
+        }
+      },
+      "C_other_six_features (Effort, Duration, Team_Size, Defect_Count, Resolution_Rate, Trend)": {
+        "DecisionTree": {
+          "accuracy": 0.6067,
+          "macro_f1": 0.6034,
+          "confusion_matrix": [
+            [
+              74,
+              21,
+              5
+            ],
+            [
+              29,
+              43,
+              28
+            ],
+            [
+              6,
+              29,
+              65
+            ]
+          ]
+        },
+        "LogisticRegression": {
+          "accuracy": 0.71,
+          "macro_f1": 0.7108,
+          "confusion_matrix": [
+            [
+              83,
+              17,
+              0
+            ],
+            [
+              26,
+              59,
+              15
+            ],
+            [
+              1,
+              28,
+              71
+            ]
+          ]
+        }
+      },
+      "D_independent_features_only (Team_Size, Resolution_Rate, Trend)": {
+        "DecisionTree": {
+          "accuracy": 0.38,
+          "macro_f1": 0.3799,
+          "confusion_matrix": [
+            [
+              40,
+              31,
+              29
+            ],
+            [
+              34,
+              36,
+              30
+            ],
+            [
+              32,
+              30,
+              38
+            ]
+          ]
+        },
+        "LogisticRegression": {
+          "accuracy": 0.3567,
+          "macro_f1": 0.3551,
+          "confusion_matrix": [
+            [
+              30,
+              32,
+              38
+            ],
+            [
+              30,
+              35,
+              35
+            ],
+            [
+              29,
+              29,
+              42
+            ]
+          ]
+        }
+      }
+    },
+    "reading_guide": "Chance level for 3 balanced classes is about 0.33. Sets A and B contain the columns the label is computed from and reach 0.80-0.88 / 0.84-0.87 accuracy; the label is a percentile cut of a banded, weighted score, so simple models approximate it but do not reproduce it exactly (the rule itself reproduces 100%, see section 3). Set C excludes those columns yet reaches 0.61-0.71, well above chance, because Effort_PM and Duration_Months jointly determine Schedule_Pressure_Index, which is label-defining. Set D, free of these channels, scores 0.36-0.38. Any baseline must be reported as a synthetic-label experiment with leakage caveats, never as real-world failure prediction."
+  },
+  "excluded_or_restricted_fields": {
+    "Project_ID": "identifier only; no predictive value",
+    "Risk_Level / Risk_Label": "synthetic rule-derived target; excluded from similarity features and never used as ground truth",
+    "Effort_PM, Duration_Months, Defect_Count": "derived from other columns; excluded from the default similarity feature set",
+    "Risk_Calculation_Engine columns (Prob_/Impact_/RE_/Overall)": "label-generation intermediates; used only to verify the rule implementation",
+    "Not in dataset": "no observed outcomes (cost/schedule overrun, failure) exist, so no real failure probability can be derived"
+  },
+  "provenance_note": "The workbook's methodology sheet describes the data as simulated scenarios built to match COCOMO81/NASA ranges."
+}

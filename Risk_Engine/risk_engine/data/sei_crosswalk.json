@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "kb_version": "kb-0.1.0",
+  "note": "Proposals are analyst judgement. Set reviewed=true (and reviewed_by) only after a team/supervisor check; until then the mapper reports 'mapped_pending_review'.",
+  "crosswalk": [
+    {
+      "risk_id": "R01",
+      "class_id": "A",
+      "element_id": "A.1",
+      "attribute_id": "A.1.g",
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "Requirements > Scale: attribute concerns requirements implying a larger system than the organisation has handled."
+    },
+    {
+      "risk_id": "R02",
+      "class_id": "A",
+      "element_id": "A.2",
+      "attribute_id": "A.2.b",
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "Design > Difficulty: attribute concerns difficulty of the design/implementation."
+    },
+    {
+      "risk_id": "R03",
+      "class_id": "A",
+      "element_id": "A.1",
+      "attribute_id": "A.1.a",
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "Requirements > Stability: attribute concerns how much and how often requirements change."
+    },
+    {
+      "risk_id": "R04",
+      "class_id": "C",
+      "element_id": "C.1",
+      "attribute_id": "C.1.a",
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "Resources > Schedule: attribute concerns adequacy and stability of the schedule."
+    },
+    {
+      "risk_id": "R05",
+      "class_id": "C",
+      "element_id": "C.1",
+      "attribute_id": "C.1.b",
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "Resources > Staff: attribute concerns staffing level and skills."
+    },
+    {
+      "risk_id": "R06",
+      "class_id": null,
+      "element_id": null,
+      "attribute_id": null,
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "No SEI mapping proposed; requires manual review."
+    },
+    {
+      "risk_id": "R07",
+      "class_id": null,
+      "element_id": null,
+      "attribute_id": null,
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "No SEI mapping proposed; requires manual review."
+    },
+    {
+      "risk_id": "R08",
+      "class_id": null,
+      "element_id": null,
+      "attribute_id": null,
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "No SEI mapping proposed; requires manual review."
+    }
+  ]
+}

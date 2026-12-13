@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "kb_version": "kb-0.1.0",
+  "indicators": [
+    {
+      "id": "IND-01",
+      "type": "ksloc",
+      "dataset_column": "KSLOC",
+      "name": "Estimated software size",
+      "value_kind": "numeric",
+      "unit": "KSLOC",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [
+        "size_ksloc",
+        "kloc",
+        "estimated_size_ksloc",
+        "software_size"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-02",
+      "type": "product_complexity",
+      "dataset_column": "CPLX",
+      "name": "Product complexity (COCOMO II CPLX, 1=VL..5=VH)",
+      "value_kind": "integer",
+      "unit": "ordinal 1-5",
+      "valid_min": 1,
+      "valid_max": 5,
+      "aliases": [
+        "cplx",
+        "complexity",
+        "complexity_rating"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-03",
+      "type": "effort_pm",
+      "dataset_column": "Effort_PM",
+      "name": "Estimated development effort",
+      "value_kind": "numeric",
+      "unit": "person-months",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [
+        "effort",
+        "effort_person_months"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-04",
+      "type": "duration_months",
+      "dataset_column": "Duration_Months",
+      "name": "Allocated calendar duration",
+      "value_kind": "numeric",
+      "unit": "months",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [
+        "duration",
+        "schedule_months"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-05",
+      "type": "capability_index",
+      "dataset_column": "Capability_Index",
+      "name": "Team capability (ACAP/PCAP composite, 1=Low..3=High)",
+      "value_kind": "integer",
+      "unit": "ordinal 1-3",
+      "valid_min": 1,
+      "valid_max": 3,
+      "aliases": [
+        "team_capability",
+        "capability"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-06",
+      "type": "requirements_change_count",
+      "dataset_column": "Requirements_Change_Count",
+      "name": "Approved requirement change requests",
+      "value_kind": "integer",
+      "unit": "count",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [
+        "requirement_changes",
+        "change_requests",
+        "approved_change_requests",
+        "req_change_count"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-07",
+      "type": "schedule_pressure_index",
+      "dataset_column": "Schedule_Pressure_Index",
+      "name": "Schedule pressure index (COCOMO II TDEV / allocated duration)",
+      "value_kind": "numeric",
+      "unit": "ratio",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [
+        "spi",
+        "schedule_pressure"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-08",
+      "type": "team_size",
+      "dataset_column": "Team_Size",
+      "name": "Number of developers",
+      "value_kind": "integer",
+      "unit": "headcount",
+      "valid_min": 1,
+      "valid_max": null,
+      "aliases": [
+        "developers",
+        "headcount"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-09",
+      "type": "defect_count",
+      "dataset_column": "Defect_Count",
+      "name": "Total defects detected",
+      "value_kind": "integer",
+      "unit": "count",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [
+        "defects",
+        "total_defects"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-10",
+      "type": "defect_density",
+      "dataset_column": "Defect_Density",
+      "name": "Defects per KLOC",
+      "value_kind": "numeric",
+      "unit": "defects/KLOC",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [
+        "defects_per_kloc",
+        "defect_density_per_kloc"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-11",
+      "type": "defect_resolution_rate",
+      "dataset_column": "Defect_Resolution_Rate",
+      "name": "Defect resolution rate",
+      "value_kind": "numeric",
+      "unit": "percent 0-100",
+      "valid_min": 0,
+      "valid_max": 100,
+      "aliases": [
+        "resolution_rate",
+        "drr"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-12",
+      "type": "defect_trend",
+      "dataset_column": "Defect_Trend",
+      "name": "Defect trend (1=Decreasing, 2=Stable, 3=Increasing)",
+      "value_kind": "integer",
+      "unit": "ordinal 1-3",
+      "valid_min": 1,
+      "valid_max": 3,
+      "aliases": [
+        "trend"
+      ],
+      "source": "Column_Dictionary"
+    },
+    {
+      "id": "IND-13",
+      "type": "defect_increase_consecutive_periods",
+      "dataset_column": null,
+      "name": "Consecutive periods with a >=10% defect-count rise",
+      "value_kind": "integer",
+      "unit": "count of periods",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [
+        "consecutive_defect_increases"
+      ],
+      "source": "Risk_Table_RMMM R08 wording"
+    }
+  ]
+}
