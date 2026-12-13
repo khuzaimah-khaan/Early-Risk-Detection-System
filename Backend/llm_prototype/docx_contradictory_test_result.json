@@ -1,0 +1,62 @@
+{
+    "document_id": "contradictory_project",
+    "indicators": [
+        {
+            "indicator": "Contradictory database integration completion date between technical progress report and project manager update",
+            "description": "The technical progress report states that database integration has been postponed to Week 7 due to unresolved technical issues, whereas the project manager update states that the original schedule is still being followed and database integration will be completed in Week 4 with no approved schedule changes.",
+            "evidence": [
+                {
+                    "paragraph": 5,
+                    "section": "2. Latest Technical Progress Report",
+                    "excerpt": "The task has been postponed to Week 7 because of unresolved technical issues."
+                },
+                {
+                    "paragraph": 7,
+                    "section": "3. Project Manager Update",
+                    "excerpt": "Database integration is expected to be completed in Week 4 as originally planned. No schedule changes have been approved."
+                }
+            ],
+            "dependencies": [
+                "Approved Project Schedule",
+                "Latest Technical Progress Report",
+                "Project Manager Update"
+            ],
+            "uncertainty": "It is unclear whether the database integration task is scheduled for Week 4 or Week 7, and whether schedule changes have been officially approved.",
+            "missing_information": [
+                "Official change request documentation",
+                "Clarification from the project manager regarding the technical progress report findings",
+                "Resolution status of the technical issues"
+            ],
+            "requires_review": true
+        }
+    ],
+    "evidence_validation": [
+        {
+            "indicator": "Contradictory database integration completion date between technical progress report and project manager update",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "paragraph": 5,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                },
+                {
+                    "paragraph": 7,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        }
+    ],
+    "contradiction_check": {
+        "contradiction_with_multiple_evidence": true,
+        "all_indicators_require_review": true,
+        "all_evidence_valid": true
+    },
+    "test_status": "PASS"
+}

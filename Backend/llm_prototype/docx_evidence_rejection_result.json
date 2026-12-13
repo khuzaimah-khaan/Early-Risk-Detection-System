@@ -1,0 +1,83 @@
+{
+    "test_name": "DOCX Evidence Rejection",
+    "total_tests": 5,
+    "passed_tests": 5,
+    "test_status": "PASS",
+    "results": [
+        {
+            "test": "Valid evidence",
+            "expected": "VALIDATED",
+            "actual": "VALIDATED",
+            "passed": true,
+            "checks": [
+                {
+                    "paragraph": 3,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        },
+        {
+            "test": "Fabricated evidence",
+            "expected": "REQUIRES_REVIEW",
+            "actual": "REQUIRES_REVIEW",
+            "passed": true,
+            "checks": [
+                {
+                    "paragraph": 3,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": false,
+                    "valid": false
+                }
+            ]
+        },
+        {
+            "test": "Invalid paragraph number",
+            "expected": "REQUIRES_REVIEW",
+            "actual": "REQUIRES_REVIEW",
+            "passed": true,
+            "checks": [
+                {
+                    "paragraph": 99,
+                    "paragraph_exists": false,
+                    "section_exists": true,
+                    "excerpt_exists": false,
+                    "valid": false
+                }
+            ]
+        },
+        {
+            "test": "Incorrect section reference",
+            "expected": "REQUIRES_REVIEW",
+            "actual": "REQUIRES_REVIEW",
+            "passed": true,
+            "checks": [
+                {
+                    "paragraph": 3,
+                    "paragraph_exists": true,
+                    "section_exists": false,
+                    "excerpt_exists": true,
+                    "valid": false
+                }
+            ]
+        },
+        {
+            "test": "Correct excerpt with wrong paragraph",
+            "expected": "REQUIRES_REVIEW",
+            "actual": "REQUIRES_REVIEW",
+            "passed": true,
+            "checks": [
+                {
+                    "paragraph": 5,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": false,
+                    "valid": false
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,65 @@
+{
+    "test_document_id": "CONTRADICTORY-TEST-001",
+    "extraction": {
+        "document_id": "CONTRADICTORY-TEST-001",
+        "indicators": [
+            {
+                "indicator": "Database Integration Schedule Conflict",
+                "description": "There is a contradiction regarding the completion timeline for database integration. The project schedule states completion by Week 4, while the project progress report states it has been postponed to Week 7 due to unresolved technical issues. However, a subsequent management update states that the original schedule is still being followed and database integration remains on track for Week 4.",
+                "evidence": [
+                    {
+                        "page": 1,
+                        "section": "Project Schedule",
+                        "excerpt": "The approved project schedule states that database integration is planned to be completed by Week 4."
+                    },
+                    {
+                        "page": 2,
+                        "section": "Project Progress",
+                        "excerpt": "The latest project progress report states that database integration has been postponed until Week 7 due to unresolved technical issues."
+                    },
+                    {
+                        "page": 3,
+                        "section": "Management Update",
+                        "excerpt": "The project manager states that the original project schedule is still being followed and database integration remains on track for completion in Week 4."
+                    }
+                ],
+                "dependencies": [
+                    "Unresolved technical issues"
+                ],
+                "uncertainty": "It is uncertain whether database integration is scheduled for Week 4 or Week 7, as the progress report and management update provide conflicting timelines.",
+                "missing_information": [
+                    "Clarification on the actual current timeline for database integration",
+                    "Status of the unresolved technical issues mentioned in the progress report"
+                ],
+                "requires_review": true
+            }
+        ]
+    },
+    "evidence_validation": [
+        {
+            "indicator": "Database Integration Schedule Conflict",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "page_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                },
+                {
+                    "page_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                },
+                {
+                    "page_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        }
+    ]
+}

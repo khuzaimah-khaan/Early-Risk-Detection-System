@@ -1,0 +1,119 @@
+{
+    "document_id": "sample_project",
+    "indicators": [
+        {
+            "indicator": "Unapproved Requirements",
+            "description": "The client has not approved the remaining software requirements and the team is waiting for clarification.",
+            "evidence": [
+                {
+                    "page": 1,
+                    "section": "1. Project Requirements",
+                    "excerpt": "The client has not approved the remaining software requirements. The development team is waiting for further clarification."
+                }
+            ],
+            "dependencies": [
+                "Client approval of software requirements"
+            ],
+            "uncertainty": "Unclear when client approval will be provided.",
+            "missing_information": [
+                "Client approval status",
+                "Timeline for requirement clarification"
+            ],
+            "requires_review": true
+        },
+        {
+            "indicator": "Schedule Delay",
+            "description": "Database integration task planned for Week 4 is incomplete due to technical issues.",
+            "evidence": [
+                {
+                    "page": 2,
+                    "section": "2. Project Schedule",
+                    "excerpt": "Database integration was planned for Week 4. The task is currently incomplete because the backend team is resolving technical issues."
+                }
+            ],
+            "dependencies": [
+                "Backend team resolving technical issues"
+            ],
+            "uncertainty": "Unclear when technical issues will be resolved.",
+            "missing_information": [
+                "Estimated completion time for database integration"
+            ],
+            "requires_review": true
+        },
+        {
+            "indicator": "Testing Schedule Undefined",
+            "description": "The testing schedule has not been finalised and requires discussion.",
+            "evidence": [
+                {
+                    "page": 3,
+                    "section": "3. Testing",
+                    "excerpt": "The testing schedule has not been finalised. The project manager expects the testing arrangements to be discussed during the next team meeting."
+                }
+            ],
+            "dependencies": [
+                "Next team meeting for discussion"
+            ],
+            "uncertainty": "Testing arrangements are not yet decided.",
+            "missing_information": [
+                "Finalised testing schedule"
+            ],
+            "requires_review": true
+        }
+    ],
+    "evidence_validation": [
+        {
+            "indicator": "Unapproved Requirements",
+            "evidence_validation": [
+                {
+                    "evidence_number": 1,
+                    "page": 1,
+                    "section": "1. Project Requirements",
+                    "excerpt": "The client has not approved the remaining software requirements. The development team is waiting for further clarification.",
+                    "evidence_valid": true,
+                    "status": "VALIDATED",
+                    "checks": {
+                        "page_exists": true,
+                        "section_exists": true,
+                        "excerpt_exists": true
+                    }
+                }
+            ]
+        },
+        {
+            "indicator": "Schedule Delay",
+            "evidence_validation": [
+                {
+                    "evidence_number": 1,
+                    "page": 2,
+                    "section": "2. Project Schedule",
+                    "excerpt": "Database integration was planned for Week 4. The task is currently incomplete because the backend team is resolving technical issues.",
+                    "evidence_valid": true,
+                    "status": "VALIDATED",
+                    "checks": {
+                        "page_exists": true,
+                        "section_exists": true,
+                        "excerpt_exists": true
+                    }
+                }
+            ]
+        },
+        {
+            "indicator": "Testing Schedule Undefined",
+            "evidence_validation": [
+                {
+                    "evidence_number": 1,
+                    "page": 3,
+                    "section": "3. Testing",
+                    "excerpt": "The testing schedule has not been finalised. The project manager expects the testing arrangements to be discussed during the next team meeting.",
+                    "evidence_valid": true,
+                    "status": "VALIDATED",
+                    "checks": {
+                        "page_exists": true,
+                        "section_exists": true,
+                        "excerpt_exists": true
+                    }
+                }
+            ]
+        }
+    ]
+}

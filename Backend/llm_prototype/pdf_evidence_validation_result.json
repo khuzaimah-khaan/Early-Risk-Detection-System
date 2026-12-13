@@ -1,0 +1,57 @@
+[
+    {
+        "test": "Valid PDF evidence",
+        "expected": "VALIDATED",
+        "actual": "VALIDATED",
+        "result": "PASS",
+        "checks": {
+            "page_exists": true,
+            "section_exists": true,
+            "excerpt_exists": true
+        }
+    },
+    {
+        "test": "Fabricated evidence",
+        "expected": "REQUIRES_REVIEW",
+        "actual": "REQUIRES_REVIEW",
+        "result": "PASS",
+        "checks": {
+            "page_exists": true,
+            "section_exists": true,
+            "excerpt_exists": false
+        }
+    },
+    {
+        "test": "Invalid page number",
+        "expected": "REQUIRES_REVIEW",
+        "actual": "REQUIRES_REVIEW",
+        "result": "PASS",
+        "checks": {
+            "page_exists": false,
+            "section_exists": false,
+            "excerpt_exists": false
+        }
+    },
+    {
+        "test": "Incorrect section",
+        "expected": "REQUIRES_REVIEW",
+        "actual": "REQUIRES_REVIEW",
+        "result": "PASS",
+        "checks": {
+            "page_exists": true,
+            "section_exists": false,
+            "excerpt_exists": true
+        }
+    },
+    {
+        "test": "Correct excerpt on wrong page",
+        "expected": "REQUIRES_REVIEW",
+        "actual": "REQUIRES_REVIEW",
+        "result": "PASS",
+        "checks": {
+            "page_exists": true,
+            "section_exists": true,
+            "excerpt_exists": false
+        }
+    }
+]

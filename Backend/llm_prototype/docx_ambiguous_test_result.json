@@ -1,0 +1,111 @@
+{
+    "document_id": "ambiguous_project",
+    "indicators": [
+        {
+            "indicator": "Pending Client Requirements Clarification",
+            "description": "The client was contacted regarding remaining functional requirements, but no final response has been received, and the development team awaits clarification.",
+            "evidence": [
+                {
+                    "paragraph": 3,
+                    "section": "1. Project Requirements",
+                    "excerpt": "The client was contacted last week to discuss the remaining functional requirements. However, no final response has been received yet. The development team is waiting for clarification before deciding how to proceed with these requirements."
+                }
+            ],
+            "dependencies": [
+                "Client response",
+                "Functional requirements clarification"
+            ],
+            "uncertainty": "It is unknown when the client will respond or provide clarification on the functional requirements.",
+            "missing_information": [
+                "Client's response to functional requirements"
+            ],
+            "requires_review": true
+        },
+        {
+            "indicator": "Undecided Database Integration Approach",
+            "description": "Two possible approaches for database integration are being discussed, and no final technical decision has been made yet.",
+            "evidence": [
+                {
+                    "paragraph": 5,
+                    "section": "2. Project Schedule",
+                    "excerpt": "The project team is currently discussing two possible approaches for database integration. The technical team has not yet made a final decision about which approach will be used. The project manager expects the team to discuss this matter in the next progress meeting."
+                }
+            ],
+            "dependencies": [
+                "Next progress meeting discussion"
+            ],
+            "uncertainty": "It is undecided which database integration approach will be selected by the technical team.",
+            "missing_information": [
+                "Final decision on database integration approach"
+            ],
+            "requires_review": true
+        },
+        {
+            "indicator": "Unfinalised Testing Arrangements",
+            "description": "The testing schedule and arrangements have not been finalised and are pending discussion in the next team meeting.",
+            "evidence": [
+                {
+                    "paragraph": 7,
+                    "section": "3. Testing",
+                    "excerpt": "The testing schedule has not been finalised. The project manager expects the testing arrangements to be discussed during the next team meeting. The report does not confirm whether testing activities have been delayed."
+                }
+            ],
+            "dependencies": [
+                "Next team meeting discussion"
+            ],
+            "uncertainty": "The testing schedule and specific arrangements are not yet determined.",
+            "missing_information": [
+                "Finalised testing schedule and arrangements"
+            ],
+            "requires_review": true
+        }
+    ],
+    "evidence_validation": [
+        {
+            "indicator": "Pending Client Requirements Clarification",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "paragraph": 3,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        },
+        {
+            "indicator": "Undecided Database Integration Approach",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "paragraph": 5,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        },
+        {
+            "indicator": "Unfinalised Testing Arrangements",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "paragraph": 7,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        }
+    ],
+    "review_flag_check": {
+        "all_indicators_require_review": true
+    },
+    "test_status": "PASS"
+}

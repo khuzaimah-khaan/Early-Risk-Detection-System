@@ -1,0 +1,97 @@
+{
+    "document_id": "sample_project",
+    "indicators": [
+        {
+            "indicator": "Unapproved Requirements",
+            "description": "The client has not approved the remaining software requirements and the development team is waiting for clarification.",
+            "evidence": [
+                {
+                    "paragraph": 3,
+                    "section": "Project Requirements",
+                    "excerpt": "The client has not approved the remaining software requirements. The development team is waiting for further clarification."
+                }
+            ],
+            "dependencies": [],
+            "uncertainty": "Client approval and clarification of remaining software requirements are pending.",
+            "missing_information": [],
+            "requires_review": false
+        },
+        {
+            "indicator": "Schedule Delay",
+            "description": "Database integration planned for Week 4 is currently incomplete.",
+            "evidence": [
+                {
+                    "paragraph": 5,
+                    "section": "Project Schedule",
+                    "excerpt": "Database integration was planned for Week 4. The task is currently incomplete."
+                }
+            ],
+            "dependencies": [],
+            "uncertainty": "Completion timeline for database integration is uncertain.",
+            "missing_information": [],
+            "requires_review": false
+        },
+        {
+            "indicator": "Testing Ambiguity",
+            "description": "Responsibility for testing and the acceptance testing process are not specified in the project plan.",
+            "evidence": [
+                {
+                    "paragraph": 7,
+                    "section": "Testing",
+                    "excerpt": "The project plan does not specify who is responsible for testing or how acceptance testing will be performed."
+                }
+            ],
+            "dependencies": [],
+            "uncertainty": "Testing responsibilities and acceptance testing procedures are unspecified.",
+            "missing_information": [
+                "Responsible party for testing",
+                "Acceptance testing methodology"
+            ],
+            "requires_review": false
+        }
+    ],
+    "evidence_validation": [
+        {
+            "indicator": "Unapproved Requirements",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "paragraph": 3,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        },
+        {
+            "indicator": "Schedule Delay",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "paragraph": 5,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        },
+        {
+            "indicator": "Testing Ambiguity",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "paragraph": 7,
+                    "paragraph_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        }
+    ]
+}

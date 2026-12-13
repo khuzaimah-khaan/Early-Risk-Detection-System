@@ -1,0 +1,15 @@
+[Page 1]
+Software Project Status Report
+1. Project Requirements
+The client has not approved the remaining software requirements. The development team is
+waiting for further clarification.
+
+[Page 2]
+2. Project Schedule
+Database integration was planned for Week 4. The task is currently incomplete because the
+backend team is resolving technical issues.
+
+[Page 3]
+3. Testing
+The testing schedule has not been finalised. The project manager expects the testing
+arrangements to be discussed during the next team meeting.

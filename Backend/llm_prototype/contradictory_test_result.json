@@ -1,0 +1,63 @@
+{
+    "test_document_id": "CONTRADICTORY-TEST-001",
+    "extraction": {
+        "document_id": "CONTRADICTORY-TEST-001",
+        "indicators": [
+            {
+                "indicator": "Database Integration Schedule Conflict",
+                "description": "There is a contradiction regarding the completion timeline for database integration. The project schedule states completion by Week 4, while the project progress report indicates postponement to Week 7 due to technical issues, and a subsequent management update states that the original schedule is still being followed with completion remaining on track for Week 4.",
+                "evidence": [
+                    {
+                        "page": 1,
+                        "section": "Project Schedule",
+                        "excerpt": "The approved project schedule states that database integration is planned to be completed by Week 4."
+                    },
+                    {
+                        "page": 2,
+                        "section": "Project Progress",
+                        "excerpt": "The latest project progress report states that database integration has been postponed until Week 7 due to unresolved technical issues."
+                    },
+                    {
+                        "page": 3,
+                        "section": "Management Update",
+                        "excerpt": "The project manager states that the original project schedule is still being followed and database integration remains on track for completion in Week 4."
+                    }
+                ],
+                "dependencies": [],
+                "uncertainty": "It is unclear whether the schedule has been officially postponed to Week 7 or if the original Week 4 deadline is still active, as the progress report and management update provide conflicting stances.",
+                "missing_information": [
+                    "Clarification on whether technical issues have impacted the schedule",
+                    "Official confirmation of the current baseline schedule from the project manager"
+                ],
+                "requires_review": true
+            }
+        ]
+    },
+    "evidence_validation": [
+        {
+            "indicator": "Database Integration Schedule Conflict",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "page_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                },
+                {
+                    "page_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                },
+                {
+                    "page_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        }
+    ]
+}

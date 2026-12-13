@@ -1,0 +1,28 @@
+[Paragraph 1]
+Software Project Status Report
+
+[Paragraph 2]
+1. Project Schedule
+
+[Paragraph 3]
+The project is currently behind its approved schedule.
+
+[Paragraph 4]
+Database integration has not been completed.
+
+[Paragraph 5]
+2. Resource Allocation
+
+[Table 1]
+
+Task | Assigned Team | Status
+
+Database Integration | Backend Team | Delayed
+
+System Testing | QA Team | Not Started
+
+[Paragraph 6]
+3. Testing Observations
+
+[Paragraph 7]
+The QA team has not received the final testing schedule.

@@ -1,0 +1,62 @@
+[
+    {
+        "test": "Valid table evidence",
+        "expected": "VALIDATED",
+        "actual": "VALIDATED",
+        "result": "PASS",
+        "checks": {
+            "table_exists": true,
+            "row_exists": true,
+            "column_exists": true,
+            "value_matches": true
+        }
+    },
+    {
+        "test": "Fabricated table value",
+        "expected": "REQUIRES_REVIEW",
+        "actual": "REQUIRES_REVIEW",
+        "result": "PASS",
+        "checks": {
+            "table_exists": true,
+            "row_exists": true,
+            "column_exists": true,
+            "value_matches": false
+        }
+    },
+    {
+        "test": "Invalid table number",
+        "expected": "REQUIRES_REVIEW",
+        "actual": "REQUIRES_REVIEW",
+        "result": "PASS",
+        "checks": {
+            "table_exists": false,
+            "row_exists": false,
+            "column_exists": false,
+            "value_matches": false
+        }
+    },
+    {
+        "test": "Invalid row number",
+        "expected": "REQUIRES_REVIEW",
+        "actual": "REQUIRES_REVIEW",
+        "result": "PASS",
+        "checks": {
+            "table_exists": true,
+            "row_exists": false,
+            "column_exists": false,
+            "value_matches": false
+        }
+    },
+    {
+        "test": "Wrong column reference",
+        "expected": "REQUIRES_REVIEW",
+        "actual": "REQUIRES_REVIEW",
+        "result": "PASS",
+        "checks": {
+            "table_exists": true,
+            "row_exists": true,
+            "column_exists": true,
+            "value_matches": false
+        }
+    }
+]

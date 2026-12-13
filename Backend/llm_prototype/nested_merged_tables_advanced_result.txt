@@ -1,0 +1,20 @@
+[Paragraph 1]
+Software Project Risk Report
+
+[Paragraph 2]
+The project has several outstanding risks.
+
+[Table 1]
+
+[Table 1 Row 1] Risk | Owner | Status
+
+[Table 1 Row 2] Database Integration Delay | High
+
+[Nested Table 1.R2.C1.T1]
+
+[Table 1.R2.C1.T1 Row 1] Cause | Details
+
+[Table 1.R2.C1.T1 Row 2] Technical | Unresolved database connection issues
+
+[Paragraph 3]
+The project manager must review the delay.

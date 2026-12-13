@@ -1,0 +1,9 @@
+{
+    "test_document_id": "NO-RISK-TEST-001",
+    "indicator_count": 0,
+    "extraction": {
+        "document_id": "NO-RISK-TEST-001",
+        "indicators": []
+    },
+    "evidence_validation": []
+}

@@ -1,0 +1,14 @@
+[Paragraph 1]
+Software Project Risk Report
+
+[Paragraph 2]
+The project has several outstanding risks.
+
+[Table 1]
+
+Risk | Owner | Status
+
+Database Integration Delay | Database Integration Delay | High
+
+[Paragraph 3]
+The project manager must review the delay.

@@ -1,0 +1,101 @@
+{
+    "document_id": "SAMPLE-DOC-001",
+    "indicators": [
+        {
+            "indicator": "Unapproved Requirements",
+            "description": "Functional requirements are not yet approved by the client and the team is waiting for final confirmation.",
+            "evidence": [
+                {
+                    "page": 1,
+                    "section": "Project Requirements",
+                    "excerpt": "Several functional requirements have not yet been approved by the client. The development team is waiting for final confirmation before completing the requirements document."
+                }
+            ],
+            "dependencies": [
+                "Client confirmation"
+            ],
+            "uncertainty": "Uncertain when requirements will be approved and finalized.",
+            "missing_information": [
+                "Final client confirmation",
+                "Completed requirements document"
+            ],
+            "requires_review": true
+        },
+        {
+            "indicator": "Schedule Delay",
+            "description": "Database integration task was planned for Week 4, but is incomplete in Week 6.",
+            "evidence": [
+                {
+                    "page": 2,
+                    "section": "Project Schedule",
+                    "excerpt": "The database integration task was planned for completion in Week 4. It is now Week 6, and the integration work has not been completed."
+                }
+            ],
+            "dependencies": [],
+            "uncertainty": "Uncertain completion date for the database integration task.",
+            "missing_information": [
+                "Revised schedule for database integration"
+            ],
+            "requires_review": true
+        },
+        {
+            "indicator": "Testing and Quality Concerns",
+            "description": "The project plan lacks specification regarding who will perform system testing and how acceptance testing will be conducted.",
+            "evidence": [
+                {
+                    "page": 3,
+                    "section": "Testing",
+                    "excerpt": "The project plan does not specify who will perform system testing or how acceptance testing will be conducted."
+                }
+            ],
+            "dependencies": [],
+            "uncertainty": "Uncertain testing ownership and methodology.",
+            "missing_information": [
+                "Identity of system testing personnel",
+                "Acceptance testing methodology"
+            ],
+            "requires_review": true
+        }
+    ],
+    "evidence_validation": [
+        {
+            "indicator": "Unapproved Requirements",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "page_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        },
+        {
+            "indicator": "Schedule Delay",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "page_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        },
+        {
+            "indicator": "Testing and Quality Concerns",
+            "evidence_valid": true,
+            "status": "VALIDATED",
+            "checks": [
+                {
+                    "page_exists": true,
+                    "section_exists": true,
+                    "excerpt_exists": true,
+                    "valid": true
+                }
+            ]
+        }
+    ]
+}
