@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.project import router as project_router
+from app.api.document import router as document_router
 
 app = FastAPI(
     title="Early Risk Detection System",
@@ -9,6 +10,7 @@ app = FastAPI(
 )
 
 app.include_router(project_router)
+app.include_router(document_router)
 
 
 @app.get("/")
