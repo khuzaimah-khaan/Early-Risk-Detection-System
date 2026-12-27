@@ -1,0 +1,1091 @@
+{
+  "A structured only": {
+    "matching": {
+      "true_negatives": 434,
+      "false_positive_rate": 0.0091324200913242,
+      "false_negative_rate": 0.4,
+      "per_class": {
+        "OTHER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "R01": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R02": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R03": {
+          "precision": 0.5,
+          "recall": 0.6666666666666666,
+          "f1": 0.5714285714285715,
+          "support": 3
+        },
+        "R04": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R05": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R06": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "R07": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R08": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R09": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "f1": 0.7272727272727272,
+          "support": 6
+        },
+        "R10": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "R11": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665,
+          "support": 5
+        },
+        "R12": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4
+        }
+      },
+      "macro_f1": 0.7024642024642025,
+      "weighted_f1": 0.6525974025974025,
+      "category_coverage": 0.8461538461538461,
+      "scenarios": 36,
+      "true_positives": 18,
+      "false_positives": 4,
+      "false_negatives": 12,
+      "precision": 0.8181818181818182,
+      "recall": 0.6,
+      "f1": 0.6923076923076923,
+      "exact_scenarios": 20,
+      "per_scenario": {
+        "S01": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S02": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S03": {
+          "missed": [
+            "R09"
+          ],
+          "unexpected": []
+        },
+        "S04": {
+          "missed": [
+            "R03"
+          ],
+          "unexpected": []
+        },
+        "S05": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S06": {
+          "missed": [
+            "R11"
+          ],
+          "unexpected": []
+        },
+        "S07": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S08": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S09": {
+          "missed": [
+            "R12"
+          ],
+          "unexpected": []
+        },
+        "S10": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S11": {
+          "missed": [
+            "R10"
+          ],
+          "unexpected": []
+        },
+        "S12": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S13": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S14": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S15": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S16": {
+          "missed": [
+            "R09"
+          ],
+          "unexpected": []
+        },
+        "S17": {
+          "missed": [],
+          "unexpected": [
+            "R09"
+          ]
+        },
+        "S18": {
+          "missed": [],
+          "unexpected": [
+            "R11"
+          ]
+        },
+        "S19": {
+          "missed": [],
+          "unexpected": [
+            "R03"
+          ]
+        },
+        "S20": {
+          "missed": [],
+          "unexpected": [
+            "R03"
+          ]
+        },
+        "S21": {
+          "missed": [
+            "OTHER"
+          ],
+          "unexpected": []
+        },
+        "S22": {
+          "missed": [
+            "OTHER"
+          ],
+          "unexpected": []
+        },
+        "S23": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S24": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S25": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S26": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S27": {
+          "missed": [
+            "R06"
+          ],
+          "unexpected": []
+        },
+        "S28": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S29": {
+          "missed": [
+            "R11"
+          ],
+          "unexpected": []
+        },
+        "S30": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S31": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S32": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S33": {
+          "missed": [
+            "R10"
+          ],
+          "unexpected": []
+        },
+        "S34": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S35": {
+          "missed": [
+            "R12"
+          ],
+          "unexpected": []
+        },
+        "S36": {
+          "missed": [],
+          "unexpected": []
+        }
+      }
+    },
+    "findings": 22,
+    "findings_needing_review": 2,
+    "severity": {
+      "n": 16,
+      "order": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "exact_agreement": 0.1875,
+      "within_one_level": 0.875,
+      "mean_absolute_level_error": 0.9375,
+      "quadratic_weighted_kappa": 0.012987012987012991,
+      "linear_weighted_kappa": -0.008403361344537785
+    },
+    "severity_pairs": 16,
+    "predicted": {
+      "S01": [],
+      "S02": [
+        "R09"
+      ],
+      "S03": [],
+      "S04": [],
+      "S05": [
+        "R11"
+      ],
+      "S06": [],
+      "S07": [
+        "R03"
+      ],
+      "S08": [
+        "R12"
+      ],
+      "S09": [],
+      "S10": [
+        "R10"
+      ],
+      "S11": [],
+      "S12": [],
+      "S13": [],
+      "S14": [
+        "R09"
+      ],
+      "S15": [
+        "R11"
+      ],
+      "S16": [],
+      "S17": [
+        "R09"
+      ],
+      "S18": [
+        "R11"
+      ],
+      "S19": [
+        "R03"
+      ],
+      "S20": [
+        "R03"
+      ],
+      "S21": [],
+      "S22": [],
+      "S23": [
+        "R01"
+      ],
+      "S24": [
+        "R02"
+      ],
+      "S25": [
+        "R04"
+      ],
+      "S26": [
+        "R05"
+      ],
+      "S27": [],
+      "S28": [
+        "R07"
+      ],
+      "S29": [
+        "R08"
+      ],
+      "S30": [
+        "R09"
+      ],
+      "S31": [
+        "R09",
+        "R12",
+        "R11"
+      ],
+      "S32": [],
+      "S33": [],
+      "S34": [],
+      "S35": [],
+      "S36": [
+        "R03"
+      ]
+    }
+  },
+  "B documents only": {
+    "matching": {
+      "true_negatives": 438,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.4666666666666667,
+      "per_class": {
+        "OTHER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "R01": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "R02": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "R03": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "R04": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "R05": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "R06": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R07": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "R08": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "R09": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 6
+        },
+        "R10": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 3
+        },
+        "R11": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "support": 5
+        },
+        "R12": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      },
+      "macro_f1": 0.4012820512820513,
+      "weighted_f1": 0.605,
+      "category_coverage": 0.46153846153846156,
+      "scenarios": 36,
+      "true_positives": 16,
+      "false_positives": 0,
+      "false_negatives": 14,
+      "precision": 1.0,
+      "recall": 0.5333333333333333,
+      "f1": 0.6956521739130436,
+      "exact_scenarios": 22,
+      "per_scenario": {
+        "S01": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S02": {
+          "missed": [
+            "R09"
+          ],
+          "unexpected": []
+        },
+        "S03": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S04": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S05": {
+          "missed": [
+            "R11"
+          ],
+          "unexpected": []
+        },
+        "S06": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S07": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S08": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S09": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S10": {
+          "missed": [
+            "R10"
+          ],
+          "unexpected": []
+        },
+        "S11": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S12": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S13": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S14": {
+          "missed": [
+            "R09"
+          ],
+          "unexpected": []
+        },
+        "S15": {
+          "missed": [
+            "R11"
+          ],
+          "unexpected": []
+        },
+        "S16": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S17": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S18": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S19": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S20": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S21": {
+          "missed": [
+            "OTHER"
+          ],
+          "unexpected": []
+        },
+        "S22": {
+          "missed": [
+            "OTHER"
+          ],
+          "unexpected": []
+        },
+        "S23": {
+          "missed": [
+            "R01"
+          ],
+          "unexpected": []
+        },
+        "S24": {
+          "missed": [
+            "R02"
+          ],
+          "unexpected": []
+        },
+        "S25": {
+          "missed": [
+            "R04"
+          ],
+          "unexpected": []
+        },
+        "S26": {
+          "missed": [
+            "R05"
+          ],
+          "unexpected": []
+        },
+        "S27": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S28": {
+          "missed": [
+            "R07"
+          ],
+          "unexpected": []
+        },
+        "S29": {
+          "missed": [
+            "R08"
+          ],
+          "unexpected": []
+        },
+        "S30": {
+          "missed": [
+            "R09"
+          ],
+          "unexpected": []
+        },
+        "S31": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S32": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S33": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S34": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S35": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S36": {
+          "missed": [],
+          "unexpected": []
+        }
+      }
+    },
+    "findings": 16,
+    "findings_needing_review": 16,
+    "severity": null,
+    "severity_pairs": 0,
+    "predicted": {
+      "S01": [],
+      "S02": [],
+      "S03": [
+        "R09"
+      ],
+      "S04": [
+        "R03"
+      ],
+      "S05": [],
+      "S06": [
+        "R11"
+      ],
+      "S07": [
+        "R03"
+      ],
+      "S08": [
+        "R12"
+      ],
+      "S09": [
+        "R12"
+      ],
+      "S10": [],
+      "S11": [
+        "R10"
+      ],
+      "S12": [],
+      "S13": [],
+      "S14": [],
+      "S15": [],
+      "S16": [
+        "R09"
+      ],
+      "S17": [],
+      "S18": [],
+      "S19": [],
+      "S20": [],
+      "S21": [],
+      "S22": [],
+      "S23": [],
+      "S24": [],
+      "S25": [],
+      "S26": [],
+      "S27": [
+        "R06"
+      ],
+      "S28": [],
+      "S29": [
+        "R11"
+      ],
+      "S30": [],
+      "S31": [
+        "R09",
+        "R11",
+        "R12"
+      ],
+      "S32": [],
+      "S33": [
+        "R10"
+      ],
+      "S34": [],
+      "S35": [
+        "R12"
+      ],
+      "S36": [
+        "R03"
+      ]
+    }
+  },
+  "C combined": {
+    "matching": {
+      "true_negatives": 434,
+      "false_positive_rate": 0.0091324200913242,
+      "false_negative_rate": 0.06666666666666667,
+      "per_class": {
+        "OTHER": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "R01": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R02": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R03": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.7499999999999999,
+          "support": 3
+        },
+        "R04": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R05": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R06": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R07": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R08": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "R09": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "support": 6
+        },
+        "R10": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "R11": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091,
+          "support": 5
+        },
+        "R12": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      },
+      "macro_f1": 0.8909359870898332,
+      "weighted_f1": 0.8777972027972027,
+      "category_coverage": 0.9230769230769231,
+      "scenarios": 36,
+      "true_positives": 28,
+      "false_positives": 4,
+      "false_negatives": 2,
+      "precision": 0.875,
+      "recall": 0.9333333333333333,
+      "f1": 0.9032258064516129,
+      "exact_scenarios": 30,
+      "per_scenario": {
+        "S01": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S02": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S03": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S04": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S05": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S06": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S07": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S08": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S09": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S10": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S11": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S12": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S13": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S14": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S15": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S16": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S17": {
+          "missed": [],
+          "unexpected": [
+            "R09"
+          ]
+        },
+        "S18": {
+          "missed": [],
+          "unexpected": [
+            "R11"
+          ]
+        },
+        "S19": {
+          "missed": [],
+          "unexpected": [
+            "R03"
+          ]
+        },
+        "S20": {
+          "missed": [],
+          "unexpected": [
+            "R03"
+          ]
+        },
+        "S21": {
+          "missed": [
+            "OTHER"
+          ],
+          "unexpected": []
+        },
+        "S22": {
+          "missed": [
+            "OTHER"
+          ],
+          "unexpected": []
+        },
+        "S23": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S24": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S25": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S26": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S27": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S28": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S29": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S30": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S31": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S32": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S33": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S34": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S35": {
+          "missed": [],
+          "unexpected": []
+        },
+        "S36": {
+          "missed": [],
+          "unexpected": []
+        }
+      }
+    },
+    "findings": 32,
+    "findings_needing_review": 14,
+    "severity": {
+      "n": 14,
+      "order": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "exact_agreement": 0.21428571428571427,
+      "within_one_level": 0.8571428571428571,
+      "mean_absolute_level_error": 0.9285714285714286,
+      "quadratic_weighted_kappa": 0.0,
+      "linear_weighted_kappa": -0.011111111111111072
+    },
+    "severity_pairs": 14,
+    "predicted": {
+      "S01": [],
+      "S02": [
+        "R09"
+      ],
+      "S03": [
+        "R09"
+      ],
+      "S04": [
+        "R03"
+      ],
+      "S05": [
+        "R11"
+      ],
+      "S06": [
+        "R11"
+      ],
+      "S07": [
+        "R03"
+      ],
+      "S08": [
+        "R12"
+      ],
+      "S09": [
+        "R12"
+      ],
+      "S10": [
+        "R10"
+      ],
+      "S11": [
+        "R10"
+      ],
+      "S12": [],
+      "S13": [],
+      "S14": [
+        "R09"
+      ],
+      "S15": [
+        "R11"
+      ],
+      "S16": [
+        "R09"
+      ],
+      "S17": [
+        "R09"
+      ],
+      "S18": [
+        "R11"
+      ],
+      "S19": [
+        "R03"
+      ],
+      "S20": [
+        "R03"
+      ],
+      "S21": [],
+      "S22": [],
+      "S23": [
+        "R01"
+      ],
+      "S24": [
+        "R02"
+      ],
+      "S25": [
+        "R04"
+      ],
+      "S26": [
+        "R05"
+      ],
+      "S27": [
+        "R06"
+      ],
+      "S28": [
+        "R07"
+      ],
+      "S29": [
+        "R08",
+        "R11"
+      ],
+      "S30": [
+        "R09"
+      ],
+      "S31": [
+        "R09",
+        "R12",
+        "R11"
+      ],
+      "S32": [],
+      "S33": [
+        "R10"
+      ],
+      "S34": [],
+      "S35": [
+        "R12"
+      ],
+      "S36": [
+        "R03"
+      ]
+    }
+  }
+}

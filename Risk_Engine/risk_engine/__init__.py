@@ -6,6 +6,9 @@ Public API:  ``assess_project`` (full pipeline) plus the individual modules
 """
 __version__ = "0.1.0"
 
-from .engine import assess_project  # noqa: E402  (after __version__, which engine imports)
+from .engine import apply_reviewer_scores, assess_project  # noqa: E402  (after __version__, which engine imports)
+from .schemas import METRIC_FIELDS, SCHEMA_VERSION, AssessmentInputError  # noqa: E402
+from .unified import assess  # noqa: E402
 
-__all__ = ["assess_project", "__version__"]
+__all__ = ["assess", "assess_project", "apply_reviewer_scores", "AssessmentInputError", "METRIC_FIELDS",
+           "SCHEMA_VERSION", "__version__"]

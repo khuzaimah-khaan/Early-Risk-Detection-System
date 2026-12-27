@@ -99,7 +99,8 @@ def severity_agreement(y_true: Sequence[str], y_pred: Sequence[str], order: Sequ
     return out
 
 
-def evaluate_matching(expected: Dict[Hashable, Iterable[str]], predicted: Dict[Hashable, Iterable[str]]) -> Dict[str, Any]:
+def evaluate_matching(expected: Dict[Hashable, Iterable[str]], predicted: Dict[Hashable, Iterable[str]],
+                      universe: Optional[Iterable[str]] = None) -> Dict[str, Any]:
     """Set-based evaluation of risk matching over scenarios.
 
     ``expected``/``predicted`` map scenario id -> collection of risk ids.  Returns micro-averaged
@@ -117,7 +118,23 @@ def evaluate_matching(expected: Dict[Hashable, Iterable[str]], predicted: Dict[H
         tp, fp, fn = tp + len(e & p), fp + len(p - e), fn + len(e - p)
         details[sid] = {"missed": sorted(e - p), "unexpected": sorted(p - e)}
     prec, rec = _div(tp, tp + fp), _div(tp, tp + fn)
-    return {"scenarios": len(expected), "true_positives": tp, "false_positives": fp, "false_negatives": fn,
+    extra: Dict[str, Any] = {}
+    if universe is not None:          # all risk ids that could have been raised: enables TN-based rates
+        labels = sorted(set(universe))
+        tn = len(labels) * len(expected) - tp - fp - fn
+        per = {}
+        for lab in labels:
+            t = sum(lab in set(expected[s]) and lab in set(predicted[s]) for s in expected)
+            f_p = sum(lab not in set(expected[s]) and lab in set(predicted[s]) for s in expected)
+            f_n = sum(lab in set(expected[s]) and lab not in set(predicted[s]) for s in expected)
+            pr, rc = _div(t, t + f_p), _div(t, t + f_n)
+            per[lab] = {"precision": pr, "recall": rc, "f1": _div(2 * pr * rc, pr + rc), "support": t + f_n}
+        present = [l for l in labels if per[l]["support"]]
+        extra = {"true_negatives": tn, "false_positive_rate": _div(fp, fp + tn), "false_negative_rate": _div(fn, fn + tp),
+                 "per_class": per, "macro_f1": float(np.mean([per[l]["f1"] for l in present])) if present else 0.0,
+                 "weighted_f1": _div(sum(per[l]["f1"] * per[l]["support"] for l in labels), tp + fn),
+                 "category_coverage": _div(sum(per[l]["recall"] > 0 for l in present), len(present))}
+    return {**extra, "scenarios": len(expected), "true_positives": tp, "false_positives": fp, "false_negatives": fn,
             "precision": prec, "recall": rec, "f1": _div(2 * prec * rec, prec + rec),
             "exact_scenarios": sum(1 for d in details.values() if not d["missed"] and not d["unexpected"]),
             "per_scenario": details}

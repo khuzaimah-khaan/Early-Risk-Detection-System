@@ -1,3 +1,4 @@
+# LEGACY MOCK (kept for reference): the application backend is ../Backend_V2.  This file returns sample data only.
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 

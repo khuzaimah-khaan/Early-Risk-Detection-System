@@ -1,7 +1,4 @@
-import os
-import shutil
 import re
-from pathlib import Path
 
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
 from sqlalchemy.orm import Session
@@ -10,7 +7,7 @@ from pydantic import BaseModel, Field
 from app.db.database import get_db
 from app.models.document import Document
 from app.models.project import Project
-from app.services.document_parser import extract_document_text
+from app.services.storage import store_document
 
 
 router = APIRouter(
@@ -18,10 +15,10 @@ router = APIRouter(
     tags=["Documents"]
 )
 
-UPLOAD_DIR = Path("uploads")
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
-ALLOWED_EXTENSIONS = {".pdf", ".docx", ".xlsx"}
+def public(document):
+    """A document row without the server's file-system path."""
+    return {c.name: getattr(document, c.name) for c in Document.__table__.columns if c.name != "file_path"}
 
 
 class EvidenceValidationRequest(BaseModel):
@@ -47,67 +44,18 @@ def upload_document(
     if project is None:
         raise HTTPException(status_code=404, detail="Project not found")
 
-    file_extension = Path(file.filename).suffix.lower()
-
-    if file_extension not in ALLOWED_EXTENSIONS:
-        raise HTTPException(
-            status_code=400,
-            detail="Only PDF, DOCX and XLSX files are allowed"
-        )
-
-    file_path = UPLOAD_DIR / file.filename
-
-    if file_path.exists():
-        raise HTTPException(
-            status_code=409,
-            detail="A file with this name already exists"
-        )
-
     try:
-        with file_path.open("wb") as buffer:
-            shutil.copyfileobj(file.file, buffer)
-
-        extracted_text = extract_document_text(str(file_path))
-
-        if isinstance(extracted_text, list):
-            extracted_text = "\n\n".join(
-                f"Page {page['page_number']}:\n{page['text']}"
-                for page in extracted_text
-            )
-
-        new_document = Document(
-            project_id=project_id,
-            file_name=file.filename,
-            file_path=str(file_path),
-            file_type=file_extension,
-            extracted_text=extracted_text
-        )
-
-        db.add(new_document)
-        db.commit()
-        db.refresh(new_document)
-
-        return {
-            "message": "Document uploaded successfully",
-            "document_id": new_document.id,
-            "project_id": project_id,
-            "file_name": new_document.file_name,
-            "file_type": new_document.file_type
-        }
-
-    except Exception:
-        db.rollback()
-
-        if file_path.exists():
-            os.remove(file_path)
-
-        raise HTTPException(
-            status_code=500,
-            detail="Document upload failed"
-        )
-
+        new_document = store_document(db, project_id, file)
     finally:
         file.file.close()
+
+    return {
+        "message": "Document uploaded successfully",
+        "document_id": new_document.id,
+        "project_id": project_id,
+        "file_name": new_document.file_name,
+        "file_type": new_document.file_type
+    }
 
 
 # Get All Documents of a Project
@@ -123,9 +71,9 @@ def get_project_documents(
     if project is None:
         raise HTTPException(status_code=404, detail="Project not found")
 
-    return db.query(Document).filter(
+    return [public(d) for d in db.query(Document).filter(
         Document.project_id == project_id
-    ).all()
+    ).all()]
 
 
 # Validate Evidence Against an Uploaded Document
@@ -218,4 +166,4 @@ def get_document(
             detail="Document not found"
         )
 
-    return document
+    return public(document)

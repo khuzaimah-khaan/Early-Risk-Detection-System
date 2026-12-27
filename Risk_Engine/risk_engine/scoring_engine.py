@@ -94,6 +94,10 @@ def evidence_review_reasons(candidate: Dict[str, Any], cfg: Dict[str, Any]) -> L
     ev_cfg = cfg["evidence"]
     refs = candidate.get("evidence_refs", [])
     primary_ids = {m["indicator_id"] for m in candidate["matched_factors"] if m["role"] == "primary"}
+    if not primary_ids:                          # trigger-only candidate: gate the indicators the score rests on
+        hits = [m for m in candidate["matched_factors"] if m["role"] == "trigger"]
+        measured = [m for m in hits if m["operator_kind"] == "metric"]
+        primary_ids = {m["indicator_id"] for m in (measured or hits)}
     for ref in (r for r in refs if r["indicator_id"] in primary_ids):
         if ev_cfg.get("require_evidence_reference", True) and not (ref.get("document_id") and ref.get("excerpt")):
             reasons.append(f"Indicator {ref['indicator_id']} has no document reference and/or evidence excerpt.")
@@ -140,7 +144,25 @@ def score_candidate(candidate: Dict[str, Any], risk: Dict[str, Any], cfg: Option
         basis = "reviewer_override"
         inputs.update(override_reason=override.get("reason"), source_impact_level=scoring["rmmm_impact"])
         explain = f"likelihood {lik} and impact {imp} were set by a reviewer" + (f" ({override['reason']})" if override.get("reason") else "")
-    elif scoring["likelihood_basis"] == "none_defined":
+    elif not any(m["role"] == "primary" for m in candidate["matched_factors"]) and any(
+            m["role"] == "trigger" for m in candidate["matched_factors"]):
+        rules = {f["factor_id"]: f for f in risk["factors"]}
+        rated = []
+        for m in candidate["matched_factors"]:
+            b = band_lookup({"scoring": {"bands": rules[m["factor_id"]].get("bands")}}, m["observed_value"])
+            if m["role"] == "trigger" and b:
+                rated.append((b["likelihood"] * b["impact"], b, m))
+        if not rated:
+            return _result(cfg, assessment_status=STATUS_REQUIRES_REVIEW, assessment_basis="document_signal", scoring_inputs=inputs,
+                           review_reasons=reasons + ["Only document statements support this risk; a reviewer must rate likelihood and impact."],
+                           rationale=f"{title}: documents report a warning signal but no measured value supports a likelihood or "
+                                     "impact, so no score was assigned.")
+        _, band, m = max(rated, key=lambda r: r[0])
+        lik, imp, basis = band["likelihood"], band["impact"], "operational_bands"
+        inputs = {"metric_indicator": m["indicator_type"], "observed_values": [m["observed_value"]], "band": band["label"]}
+        explain = (f"{m['indicator_type']} = {m['observed_value']:g} falls in proposed band '{band['label']}' -> "
+                   f"likelihood {lik}, impact {imp}" + (" (highest of the matched metric rules)" if len(rated) > 1 else ""))
+    elif scoring["likelihood_basis"] in ("none_defined", "operational_bands"):
         return _result(cfg, assessment_status=STATUS_NOT_ASSESSED, review_reasons=reasons + ["No likelihood rule is defined for this risk."],
                        assessment_basis="none", scoring_inputs=inputs,
                        rationale=f"{title}: the source workbook defines an impact ({scoring['rmmm_impact']}) but no probability rule for this risk, "

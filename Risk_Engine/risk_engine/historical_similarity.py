@@ -40,7 +40,9 @@ def build_reference(df: Optional[pd.DataFrame] = None, features: Sequence[str] =
     feats = [f for f in features if f in df.columns]
     if not feats:
         raise SimilarityError("None of the requested features exist in the reference data.")
-    return {"df": df, "features": feats, "min": df[feats].min(), "max": df[feats].max()}
+    before = len(df)
+    df = df.drop_duplicates(subset=feats)                     # identical feature rows would be repeated as neighbours
+    return {"df": df, "features": feats, "min": df[feats].min(), "max": df[feats].max(), "duplicates_removed": before - len(df)}
 
 
 def _clean(project: Dict[str, Any], feats: Sequence[str]) -> Dict[str, float]:

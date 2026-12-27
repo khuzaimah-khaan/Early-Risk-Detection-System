@@ -25,3 +25,12 @@ def extract_text_from_pdf(file_path: str):
 
     except Exception as error:
         raise ValueError(f"PDF text extraction failed: {error}")
+
+
+def extract_chunks_from_pdf(file_path: str) -> tuple[list[dict], int]:
+    """One chunk per non-empty page, so evidence can be traced to a page number."""
+    pages = extract_text_from_pdf(file_path)
+    chunks = [{"chunk_id": f"p{p['page_number']}", "text": p["text"].strip(), "page": p["page_number"],
+               "section": None, "location": f"Page {p['page_number']}"}
+              for p in pages if p["text"].strip()]
+    return chunks, len(pages)

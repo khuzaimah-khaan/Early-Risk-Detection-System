@@ -1,0 +1,18 @@
+Issue key,Summary,Issue Type,Status,Priority,Due Date,Original Estimate,Inward issue link (Blocks)
+DEMO-1,Login screen,Task,Done,Medium,2026-11-05,28800,
+DEMO-2,User roles,Task,Done,Medium,2026-11-12,28800,
+DEMO-3,Project setup,Task,Done,Medium,2026-10-20,28800,
+DEMO-4,Database schema,Task,Done,Medium,2026-11-01,28800,
+DEMO-5,Upload service,Task,In Progress,Medium,2026-11-30,28800,
+DEMO-6,Database integration,Task,In Progress,Medium,2026-12-01,28800,
+DEMO-7,Payment module,Task,Blocked,Medium,2026-12-05,28800,
+DEMO-8,Report export,Task,To Do,Medium,2027-01-20,28800,DEMO-7
+DEMO-9,Notifications,Task,To Do,Medium,2027-01-25,28800,DEMO-7
+DEMO-10,Audit log,Task,In Progress,Medium,2026-12-28,28800,
+DEMO-11,Admin screen,Task,To Do,Medium,2027-02-10,28800,
+DEMO-12,Search,Task,Done,Medium,2026-11-28,28800,
+DEMO-13,Crash on upload,Bug,To Do,Highest,,28800,
+DEMO-14,Wrong total,Bug,In Progress,High,,28800,
+DEMO-15,Typo,Bug,Done,Low,,28800,
+DEMO-16,Change export format,Change Request,To Do,Medium,,28800,
+DEMO-17,Client sign-off for report fields,Story,Pending Approval,High,2026-12-30,28800,

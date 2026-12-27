@@ -168,6 +168,13 @@ def _evidence_ref(ind: Dict[str, Any]) -> Dict[str, Any]:
             "extraction_confidence": ind["extraction_confidence"], "indicator_status": ind["status"]}
 
 
+def _event_text(risk: dict, matched: list) -> str:
+    """Do not repeat wording about the original trigger when only an added trigger matched."""
+    if risk.get("trigger_event") and not any(m["role"] == "primary" for m in matched):
+        return risk["trigger_event"]
+    return risk["risk_event"]
+
+
 def match_risks(indicators: Iterable[Dict[str, Any]], kb: Optional[KnowledgeBase] = None, *, normalized: bool = False
                 ) -> Dict[str, Any]:
     """Match indicators to candidate risks.
@@ -192,20 +199,22 @@ def match_risks(indicators: Iterable[Dict[str, Any]], kb: Optional[KnowledgeBase
     candidates, gaps = [], []
     for risk in kb.risks.values():
         primary = [f for f in risk["factors"] if f["role"] == "primary"]
+        triggers = [f for f in risk["factors"] if f["role"] == "trigger"]      # any one of these is enough
+        risk_gaps: List[dict] = []
         triggering: List[Tuple[dict, dict]] = []     # (factor, indicator)
         review: List[str] = []
-        blocked = False
+        blocked = not primary
         for f in primary:
             instances = by_type.get(f["indicator_type"], [])
             usable = [i for i in instances if i["usable"]]
             if not instances:
-                gaps.append({"risk_id": risk["risk_id"], "title": risk["title"], "indicator_type": f["indicator_type"],
+                risk_gaps.append({"risk_id": risk["risk_id"], "title": risk["title"], "indicator_type": f["indicator_type"],
                              "reason": "indicator_not_supplied",
                              "message": f"No '{f['indicator_type']}' indicator was supplied, so '{risk['title']}' could not be evaluated."})
                 blocked = True
                 continue
             if not usable:
-                gaps.append({"risk_id": risk["risk_id"], "title": risk["title"], "indicator_type": f["indicator_type"],
+                risk_gaps.append({"risk_id": risk["risk_id"], "title": risk["title"], "indicator_type": f["indicator_type"],
                              "reason": "no_usable_value",
                              "message": f"'{f['indicator_type']}' was supplied without a usable value, so '{risk['title']}' could not be evaluated."})
                 blocked = True
@@ -218,13 +227,27 @@ def match_risks(indicators: Iterable[Dict[str, Any]], kb: Optional[KnowledgeBase
                 review.append(f"Conflicting '{f['indicator_type']}' values across indicators "
                               f"({', '.join(f'{i['indicator_id']}={i['value']:g}' for i in usable)}); only some meet the trigger.")
             triggering += [(f, i) for i in hits]
-        if blocked or not triggering:
+        if blocked:
+            triggering = []
+        alternative = [(f, i) for f in triggers for i in by_type.get(f["indicator_type"], [])
+                       if i["usable"] and condition_holds(f["operator"], f["threshold"], i["value"])]
+        if not triggering and not alternative:
+            if any(by_type.get(f["indicator_type"]) for f in triggers):
+                continue                          # evaluated through a trigger rule; not met
+            if risk_gaps:
+                gaps += risk_gaps
+            elif triggers and not primary:
+                types = [f["indicator_type"] for f in triggers]
+                gaps.append({"risk_id": risk["risk_id"], "title": risk["title"], "indicator_type": types[0],
+                             "reason": "indicator_not_supplied",
+                             "message": f"No indicator for '{risk['title']}' was supplied (any of: {', '.join(types)})."})
             continue
 
         matched, evidence, factor_labels = [], [], []
 
         def add(factor: dict, ind: dict, role: str) -> None:
             matched.append({"factor_id": factor["factor_id"], "label": factor["label"], "role": role,
+                            "operator_kind": "metric" if "bands" in factor or role != "trigger" else "signal",
                             "indicator_id": ind["indicator_id"], "indicator_type": ind["type"],
                             "observed_value": ind["value"], "unit": ind["unit"], "condition": _describe(factor, ind["value"])})
             evidence.append(_evidence_ref(ind))
@@ -236,8 +259,23 @@ def match_risks(indicators: Iterable[Dict[str, Any]], kb: Optional[KnowledgeBase
             if ind["status"] == "needs_review":
                 review.append(f"Indicator {ind['indicator_id']} is flagged needs_review.")
 
+        measured = bool(triggering) or any("bands" in f for f, _ in alternative)
+        notes: List[str] = []
+        for f, ind in alternative:
+            add(f, ind, "trigger")
+            if ind["status"] == "needs_review":
+                text = f"Indicator {ind['indicator_id']} is flagged needs_review."
+                # a doubtful document statement must not withhold a score that rests on measured data
+                (notes if measured and "bands" not in f else review).append(text)
+        for f in triggers:
+            if "bands" in f:
+                continue
+            for i in by_type.get(f["indicator_type"], []):
+                if i["usable"] and i["value"] == 0:
+                    review.append(f"Contradictory evidence: {i['indicator_id']} states that '{i['name'].lower()}' is not the case.")
+
         confirmed_missing = False
-        for f in (x for x in risk["factors"] if x["role"] == "confirming"):
+        for f in (x for x in risk["factors"] if x["role"] == "confirming" and triggering):
             usable = [i for i in by_type.get(f["indicator_type"], []) if i["usable"]]
             if not usable:
                 confirmed_missing = True
@@ -246,10 +284,11 @@ def match_risks(indicators: Iterable[Dict[str, Any]], kb: Optional[KnowledgeBase
             hits = [i for i in usable if condition_holds(f["operator"], f["threshold"], i["value"])]
             if not hits:
                 triggering = []           # trigger explicitly not met
+                matched = [m for m in matched if m["role"] != "primary"]
                 break
             for i in hits:
                 add(f, i, "confirming")
-        if not triggering:
+        if not triggering and not alternative:
             continue
         for f in (x for x in risk["factors"] if x["role"] == "corroborating"):
             for i in (i for i in by_type.get(f["indicator_type"], []) if i["usable"]):
@@ -260,13 +299,14 @@ def match_risks(indicators: Iterable[Dict[str, Any]], kb: Optional[KnowledgeBase
         metric_values = [i for i in by_type.get(metric, []) if i["usable"]]
         candidates.append({
             "risk_id": risk["risk_id"], "title": risk["title"], "category_code": risk["category_code"],
-            "category": risk["category"], "description": risk["description"], "risk_event": risk["risk_event"],
+            "category": risk["category"], "description": risk["description"], "risk_event": _event_text(risk, matched),
             "potential_impacts": list(risk["potential_impacts"]),
             "matched_factors": matched, "contributing_factors": factor_labels,
-            "evidence_refs": evidence, "review_reasons": review,
+            "evidence_refs": evidence, "review_reasons": review, "corroboration_notes": notes,
             "confirmation_pending": confirmed_missing,
             "scoring_inputs": {"metric_indicator": metric,
                                "values": [{"indicator_id": i["indicator_id"], "value": i["value"]} for i in metric_values
-                                          if any(i["indicator_id"] == t[1]["indicator_id"] for t in triggering)]},
+                                          if any(i["indicator_id"] == t[1]["indicator_id"] for t in triggering)]} if metric else
+                              {"metric_indicator": None, "values": []},
         })
     return {"candidates": candidates, "data_gaps": gaps, "issues": issues, "risks_evaluated": len(kb.risks)}

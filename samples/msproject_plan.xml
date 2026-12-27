@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project xmlns="http://schemas.microsoft.com/project"><Tasks>
+<Task><UID>0</UID><Name>Project</Name><Summary>1</Summary></Task>
+<Task><UID>1</UID><Name>Analysis</Name><Summary>0</Summary><PercentComplete>50</PercentComplete><Finish>2026-02-10T17:00:00</Finish>
+<Start>2026-02-01T08:00:00</Start><Work>PT40H0M0S</Work>
+<Baseline><Start>2026-02-01T08:00:00</Start><Finish>2026-02-11T17:00:00</Finish></Baseline></Task>
+<Task><UID>2</UID><Name>Build</Name><Summary>0</Summary><PercentComplete>0</PercentComplete><Finish>2026-03-20T17:00:00</Finish>
+<PredecessorLink><PredecessorUID>1</PredecessorUID></PredecessorLink>
+<Baseline><Start>2026-02-21T08:00:00</Start><Finish>2026-03-11T17:00:00</Finish></Baseline></Task>
+</Tasks></Project>

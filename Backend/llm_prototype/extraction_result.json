@@ -3,7 +3,7 @@
     "indicators": [
         {
             "indicator": "Unapproved Requirements",
-            "description": "Functional requirements are not yet approved by the client and the team is waiting for final confirmation.",
+            "description": "Functional requirements are not yet approved by the client and the requirements document is pending final confirmation.",
             "evidence": [
                 {
                     "page": 1,
@@ -14,16 +14,15 @@
             "dependencies": [
                 "Client confirmation"
             ],
-            "uncertainty": "Uncertain when requirements will be approved and finalized.",
+            "uncertainty": "Uncertain when requirements will be finalized and approved.",
             "missing_information": [
-                "Final client confirmation",
-                "Completed requirements document"
+                "Final client confirmation of functional requirements"
             ],
             "requires_review": true
         },
         {
             "indicator": "Schedule Delay",
-            "description": "Database integration task was planned for Week 4, but is incomplete in Week 6.",
+            "description": "Database integration task is delayed past the planned completion week.",
             "evidence": [
                 {
                     "page": 2,
@@ -31,11 +30,11 @@
                     "excerpt": "The database integration task was planned for completion in Week 4. It is now Week 6, and the integration work has not been completed."
                 }
             ],
-            "dependencies": [],
-            "uncertainty": "Uncertain completion date for the database integration task.",
-            "missing_information": [
-                "Revised schedule for database integration"
+            "dependencies": [
+                "Database integration task"
             ],
+            "uncertainty": "Uncertain when the database integration task will be completed.",
+            "missing_information": [],
             "requires_review": true
         },
         {
@@ -49,10 +48,10 @@
                 }
             ],
             "dependencies": [],
-            "uncertainty": "Uncertain testing ownership and methodology.",
+            "uncertainty": "Uncertainty around testing roles and acceptance testing procedures.",
             "missing_information": [
-                "Identity of system testing personnel",
-                "Acceptance testing methodology"
+                "Identity of tester for system testing",
+                "Methodology for acceptance testing"
             ],
             "requires_review": true
         }

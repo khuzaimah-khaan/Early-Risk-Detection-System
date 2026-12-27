@@ -14,7 +14,7 @@ from typing import Any, Dict, List, Optional
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 OPERATORS = {">=", ">", "<=", "<", "==", "outside"}
-FACTOR_ROLES = {"primary", "corroborating", "confirming"}
+FACTOR_ROLES = {"primary", "corroborating", "confirming", "trigger"}
 
 
 class KnowledgeBaseError(ValueError):
@@ -36,7 +36,7 @@ def _read(path: Path) -> Any:
 
 
 class KnowledgeBase:
-    def __init__(self, data_dir: Optional[Path] = None):
+    def __init__(self, data_dir: Optional[Path] = None, extended: bool = False):
         d = Path(data_dir) if data_dir else DATA_DIR
         self.data_dir = d
         ind_doc = _read(d / "indicators.json")
@@ -45,6 +45,17 @@ class KnowledgeBase:
         self.taxonomy: Dict[str, Any] = _read(d / "sei_taxonomy.json")
         cross_doc = _read(d / "sei_crosswalk.json")
         self.scoring_config: Dict[str, Any] = _read(d / "scoring_config.json")
+        self.rules_version: Optional[str] = None
+        if extended:        # document signals + operational metrics (data/operational_rules.json)
+            ext = _read(d / "operational_rules.json")
+            self.rules_version = ext["rules_version"]
+            ind_doc["indicators"] += ext["indicators"]
+            risk_doc["risks"] += ext["risks"]
+            cross_doc["crosswalk"] += ext["crosswalk"]
+            for r in risk_doc["risks"]:
+                r["factors"] += ext["added_factors"].get(r["risk_id"], [])
+                if r["risk_id"] in ext.get("trigger_events", {}):
+                    r["trigger_event"] = ext["trigger_events"][r["risk_id"]]
 
         self.kb_version: str = risk_doc.get("kb_version", "unknown")
         self.indicator_types: Dict[str, dict] = {i["type"]: i for i in ind_doc["indicators"]}
@@ -108,10 +119,10 @@ class KnowledgeBase:
                 if f["operator"] == "outside" and not (isinstance(f["threshold"], list) and len(f["threshold"]) == 2):
                     p.append(f"{rid}/{f['factor_id']}: 'outside' needs a [low, high] threshold")
                 primaries += f["role"] == "primary"
-            if primaries < 1:
-                p.append(f"{rid}: no primary factor")
+            if primaries < 1 and not any(f["role"] == "trigger" for f in r["factors"]):
+                p.append(f"{rid}: no primary or trigger factor")
             sc = r["scoring"]
-            if sc["metric_indicator"] not in self.indicator_types:
+            if sc["metric_indicator"] is not None and sc["metric_indicator"] not in self.indicator_types:
                 p.append(f"{rid}: scoring metric '{sc['metric_indicator']}' is not an indicator type")
             if sc.get("bands"):
                 b = sc["bands"]
@@ -161,10 +172,10 @@ class KnowledgeBase:
 
 
 @functools.lru_cache(maxsize=4)
-def _cached(data_dir: Optional[str]) -> KnowledgeBase:
-    return KnowledgeBase(Path(data_dir) if data_dir else None)
+def _cached(data_dir: Optional[str], extended: bool = False) -> KnowledgeBase:
+    return KnowledgeBase(Path(data_dir) if data_dir else None, extended)
 
 
-def load_kb(data_dir: Optional[Path] = None) -> KnowledgeBase:
+def load_kb(data_dir: Optional[Path] = None, extended: bool = False) -> KnowledgeBase:
     """Return the (cached) knowledge base. ``data_dir=None`` uses the packaged seed data."""
-    return _cached(str(data_dir) if data_dir else None)
+    return _cached(str(data_dir) if data_dir else None, extended)

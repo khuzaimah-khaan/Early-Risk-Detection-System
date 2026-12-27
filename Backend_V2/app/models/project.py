@@ -11,4 +11,7 @@ class Project(Base):
     project_name = Column(String(200), nullable=False)
     description = Column(Text, nullable=True)
     status = Column(String(50), default="Active")
+    domain = Column(String(100), nullable=True)
+    methodology = Column(String(50), nullable=True)
+    phase = Column(String(50), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

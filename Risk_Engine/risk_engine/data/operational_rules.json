@@ -1,0 +1,626 @@
+{
+  "schema_version": "1.0",
+  "rules_version": "op-0.1.0-proposed",
+  "note": "PROPOSED rules added during integration. Thresholds, likelihood/impact bands and SEI mappings are NOT taken from literature or the workbook and are NOT approved. The team/supervisor must review them.",
+  "indicators": [
+    {
+      "id": "SIG-01",
+      "type": "unapproved_requirements",
+      "dataset_column": null,
+      "name": "Requirements are not yet approved",
+      "value_kind": "signal",
+      "unit": "assertion",
+      "valid_min": 0,
+      "valid_max": 1,
+      "aliases": [
+        "sig_unapproved_requirements"
+      ],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "SIG-02",
+      "type": "requirement_changes_reported",
+      "dataset_column": null,
+      "name": "Requirements are changing repeatedly",
+      "value_kind": "signal",
+      "unit": "assertion",
+      "valid_min": 0,
+      "valid_max": 1,
+      "aliases": [
+        "sig_requirement_changes"
+      ],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "SIG-03",
+      "type": "schedule_delay_reported",
+      "dataset_column": null,
+      "name": "Work is behind the planned schedule",
+      "value_kind": "signal",
+      "unit": "assertion",
+      "valid_min": 0,
+      "valid_max": 1,
+      "aliases": [
+        "sig_schedule_delay"
+      ],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "SIG-04",
+      "type": "unresolved_dependency_reported",
+      "dataset_column": null,
+      "name": "A dependency is unresolved and holds work back",
+      "value_kind": "signal",
+      "unit": "assertion",
+      "valid_min": 0,
+      "valid_max": 1,
+      "aliases": [
+        "sig_dependency"
+      ],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "SIG-05",
+      "type": "testing_gap_reported",
+      "dataset_column": null,
+      "name": "Testing is incomplete, late or unplanned",
+      "value_kind": "signal",
+      "unit": "assertion",
+      "valid_min": 0,
+      "valid_max": 1,
+      "aliases": [
+        "sig_testing_gap"
+      ],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "SIG-06",
+      "type": "defect_concern_reported",
+      "dataset_column": null,
+      "name": "Defects or quality problems are reported",
+      "value_kind": "signal",
+      "unit": "assertion",
+      "valid_min": 0,
+      "valid_max": 1,
+      "aliases": [
+        "sig_defects"
+      ],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "SIG-07",
+      "type": "resource_constraint_reported",
+      "dataset_column": null,
+      "name": "Staff or skills are insufficient or overloaded",
+      "value_kind": "signal",
+      "unit": "assertion",
+      "valid_min": 0,
+      "valid_max": 1,
+      "aliases": [
+        "sig_resource"
+      ],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "MET-01",
+      "type": "overdue_task_ratio",
+      "dataset_column": null,
+      "name": "Overdue tasks / planned tasks",
+      "value_kind": "numeric",
+      "unit": "ratio",
+      "valid_min": 0,
+      "valid_max": 1,
+      "aliases": [],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "MET-02",
+      "type": "blocked_task_ratio",
+      "dataset_column": null,
+      "name": "Blocked tasks / planned tasks",
+      "value_kind": "numeric",
+      "unit": "ratio",
+      "valid_min": 0,
+      "valid_max": 1,
+      "aliases": [],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "MET-03",
+      "type": "progress_shortfall_pct",
+      "dataset_column": null,
+      "name": "Planned progress minus actual progress",
+      "value_kind": "numeric",
+      "unit": "percentage points",
+      "valid_min": -100,
+      "valid_max": 100,
+      "aliases": [],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "MET-04",
+      "type": "unresolved_dependencies",
+      "dataset_column": null,
+      "name": "Unresolved dependencies",
+      "value_kind": "integer",
+      "unit": "count",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "MET-05",
+      "type": "pending_requirements",
+      "dataset_column": null,
+      "name": "Requirements awaiting approval",
+      "value_kind": "integer",
+      "unit": "count",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "MET-06",
+      "type": "critical_defects",
+      "dataset_column": null,
+      "name": "Open critical defects",
+      "value_kind": "integer",
+      "unit": "count",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "MET-07",
+      "type": "testing_shortfall_pct",
+      "dataset_column": null,
+      "name": "Planned testing progress minus actual",
+      "value_kind": "numeric",
+      "unit": "percentage points",
+      "valid_min": -100,
+      "valid_max": 100,
+      "aliases": [],
+      "source": "operational_rules (proposed)"
+    },
+    {
+      "id": "MET-08",
+      "type": "workload_ratio",
+      "dataset_column": null,
+      "name": "Assigned effort / available capacity",
+      "value_kind": "numeric",
+      "unit": "ratio",
+      "valid_min": 0,
+      "valid_max": null,
+      "aliases": [],
+      "source": "operational_rules (proposed)"
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": "R09",
+      "title": "Schedule delay",
+      "category_code": "SD",
+      "category": "Schedule",
+      "description": "Delivery dates slip because work is behind plan.",
+      "risk_event": "Delivery dates slip because work is behind plan.",
+      "potential_impacts": [
+        "Late delivery",
+        "Compressed testing time"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R09-1",
+          "label": "At least 10% of planned tasks are overdue",
+          "role": "trigger",
+          "indicator_type": "overdue_task_ratio",
+          "operator": ">=",
+          "threshold": 0.1,
+          "bands": [
+            {
+              "lower": null,
+              "upper": 0.2,
+              "likelihood": 3,
+              "impact": 3,
+              "label": "10% to < 20% overdue"
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.35,
+              "likelihood": 4,
+              "impact": 4,
+              "label": "20% to < 35% overdue"
+            },
+            {
+              "lower": 0.35,
+              "upper": null,
+              "likelihood": 5,
+              "impact": 4,
+              "label": "35% or more overdue"
+            }
+          ]
+        },
+        {
+          "factor_id": "F-R09-2",
+          "label": "Actual progress is 10 or more points behind plan",
+          "role": "trigger",
+          "indicator_type": "progress_shortfall_pct",
+          "operator": ">=",
+          "threshold": 10,
+          "bands": [
+            {
+              "lower": null,
+              "upper": 20,
+              "likelihood": 3,
+              "impact": 3,
+              "label": "10 to < 20 points behind"
+            },
+            {
+              "lower": 20,
+              "upper": 35,
+              "likelihood": 4,
+              "impact": 4,
+              "label": "20 to < 35 points behind"
+            },
+            {
+              "lower": 35,
+              "upper": null,
+              "likelihood": 5,
+              "impact": 4,
+              "label": "35 or more points behind"
+            }
+          ]
+        },
+        {
+          "factor_id": "F-R09-S",
+          "label": "A document reports a schedule delay",
+          "role": "trigger",
+          "indicator_type": "schedule_delay_reported",
+          "operator": "==",
+          "threshold": 1
+        }
+      ],
+      "mitigation_ids": [],
+      "review_status": "seed_pending_review",
+      "scoring": {
+        "metric_indicator": null,
+        "likelihood_basis": "operational_bands",
+        "rmmm_impact": null,
+        "bands": null
+      }
+    },
+    {
+      "risk_id": "R10",
+      "title": "Unresolved dependencies",
+      "category_code": "DP",
+      "category": "Dependency",
+      "description": "Work stalls because items it depends on are not resolved.",
+      "risk_event": "Work stalls because items it depends on are not resolved.",
+      "potential_impacts": [
+        "Blocked work",
+        "Integration delay"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R10-1",
+          "label": "One or more dependencies are unresolved",
+          "role": "trigger",
+          "indicator_type": "unresolved_dependencies",
+          "operator": ">=",
+          "threshold": 1,
+          "bands": [
+            {
+              "lower": null,
+              "upper": 3,
+              "likelihood": 3,
+              "impact": 3,
+              "label": "1-2 unresolved"
+            },
+            {
+              "lower": 3,
+              "upper": 5,
+              "likelihood": 4,
+              "impact": 3,
+              "label": "3-4 unresolved"
+            },
+            {
+              "lower": 5,
+              "upper": null,
+              "likelihood": 4,
+              "impact": 4,
+              "label": "5 or more unresolved"
+            }
+          ]
+        },
+        {
+          "factor_id": "F-R10-2",
+          "label": "At least 10% of planned tasks are blocked",
+          "role": "trigger",
+          "indicator_type": "blocked_task_ratio",
+          "operator": ">=",
+          "threshold": 0.1,
+          "bands": [
+            {
+              "lower": null,
+              "upper": 0.25,
+              "likelihood": 3,
+              "impact": 3,
+              "label": "10% to < 25% blocked"
+            },
+            {
+              "lower": 0.25,
+              "upper": null,
+              "likelihood": 4,
+              "impact": 4,
+              "label": "25% or more blocked"
+            }
+          ]
+        },
+        {
+          "factor_id": "F-R10-S",
+          "label": "A document reports an unresolved dependency",
+          "role": "trigger",
+          "indicator_type": "unresolved_dependency_reported",
+          "operator": "==",
+          "threshold": 1
+        }
+      ],
+      "mitigation_ids": [],
+      "review_status": "seed_pending_review",
+      "scoring": {
+        "metric_indicator": null,
+        "likelihood_basis": "operational_bands",
+        "rmmm_impact": null,
+        "bands": null
+      }
+    },
+    {
+      "risk_id": "R11",
+      "title": "Testing and release quality",
+      "category_code": "TS",
+      "category": "Testing",
+      "description": "Defects reach release because testing or critical defects are behind.",
+      "risk_event": "Defects reach release because testing or critical defects are behind.",
+      "potential_impacts": [
+        "Escaped defects",
+        "Rework after release"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R11-1",
+          "label": "Open critical defects exist",
+          "role": "trigger",
+          "indicator_type": "critical_defects",
+          "operator": ">=",
+          "threshold": 1,
+          "bands": [
+            {
+              "lower": null,
+              "upper": 3,
+              "likelihood": 3,
+              "impact": 3,
+              "label": "1-2 critical defects"
+            },
+            {
+              "lower": 3,
+              "upper": 6,
+              "likelihood": 4,
+              "impact": 4,
+              "label": "3-5 critical defects"
+            },
+            {
+              "lower": 6,
+              "upper": null,
+              "likelihood": 5,
+              "impact": 4,
+              "label": "6 or more critical defects"
+            }
+          ]
+        },
+        {
+          "factor_id": "F-R11-2",
+          "label": "Testing is 15 or more points behind plan",
+          "role": "trigger",
+          "indicator_type": "testing_shortfall_pct",
+          "operator": ">=",
+          "threshold": 15,
+          "bands": [
+            {
+              "lower": null,
+              "upper": 30,
+              "likelihood": 3,
+              "impact": 3,
+              "label": "15 to < 30 points behind"
+            },
+            {
+              "lower": 30,
+              "upper": null,
+              "likelihood": 4,
+              "impact": 4,
+              "label": "30 or more points behind"
+            }
+          ]
+        },
+        {
+          "factor_id": "F-R11-S1",
+          "label": "A document reports a testing gap",
+          "role": "trigger",
+          "indicator_type": "testing_gap_reported",
+          "operator": "==",
+          "threshold": 1
+        },
+        {
+          "factor_id": "F-R11-S2",
+          "label": "A document reports defect or quality concerns",
+          "role": "trigger",
+          "indicator_type": "defect_concern_reported",
+          "operator": "==",
+          "threshold": 1
+        }
+      ],
+      "mitigation_ids": [],
+      "review_status": "seed_pending_review",
+      "scoring": {
+        "metric_indicator": null,
+        "likelihood_basis": "operational_bands",
+        "rmmm_impact": null,
+        "bands": null
+      }
+    },
+    {
+      "risk_id": "R12",
+      "title": "Resource overload",
+      "category_code": "RS",
+      "category": "Resource",
+      "description": "Progress and quality suffer because the team is overloaded or under-skilled.",
+      "risk_event": "Progress and quality suffer because the team is overloaded or under-skilled.",
+      "potential_impacts": [
+        "Slower delivery",
+        "Higher defect injection"
+      ],
+      "factors": [
+        {
+          "factor_id": "F-R12-1",
+          "label": "Assigned effort exceeds capacity",
+          "role": "trigger",
+          "indicator_type": "workload_ratio",
+          "operator": ">",
+          "threshold": 1.0,
+          "bands": [
+            {
+              "lower": null,
+              "upper": 1.2,
+              "likelihood": 3,
+              "impact": 3,
+              "label": "over capacity, below 120%"
+            },
+            {
+              "lower": 1.2,
+              "upper": 1.5,
+              "likelihood": 4,
+              "impact": 3,
+              "label": "120% to < 150% of capacity"
+            },
+            {
+              "lower": 1.5,
+              "upper": null,
+              "likelihood": 5,
+              "impact": 4,
+              "label": "150% or more of capacity"
+            }
+          ]
+        },
+        {
+          "factor_id": "F-R12-S",
+          "label": "A document reports a resource constraint",
+          "role": "trigger",
+          "indicator_type": "resource_constraint_reported",
+          "operator": "==",
+          "threshold": 1
+        }
+      ],
+      "mitigation_ids": [],
+      "review_status": "seed_pending_review",
+      "scoring": {
+        "metric_indicator": null,
+        "likelihood_basis": "operational_bands",
+        "rmmm_impact": null,
+        "bands": null
+      }
+    }
+  ],
+  "added_factors": {
+    "R03": [
+      {
+        "factor_id": "F-R03-M",
+        "label": "Requirements are awaiting approval",
+        "role": "trigger",
+        "indicator_type": "pending_requirements",
+        "operator": ">=",
+        "threshold": 1,
+        "bands": [
+          {
+            "lower": null,
+            "upper": 3,
+            "likelihood": 2,
+            "impact": 3,
+            "label": "1-2 pending"
+          },
+          {
+            "lower": 3,
+            "upper": 6,
+            "likelihood": 3,
+            "impact": 3,
+            "label": "3-5 pending"
+          },
+          {
+            "lower": 6,
+            "upper": null,
+            "likelihood": 4,
+            "impact": 3,
+            "label": "6 or more pending"
+          }
+        ]
+      },
+      {
+        "factor_id": "F-R03-S1",
+        "label": "A document reports unapproved requirements",
+        "role": "trigger",
+        "indicator_type": "unapproved_requirements",
+        "operator": "==",
+        "threshold": 1
+      },
+      {
+        "factor_id": "F-R03-S2",
+        "label": "A document reports repeated requirement changes",
+        "role": "trigger",
+        "indicator_type": "requirement_changes_reported",
+        "operator": "==",
+        "threshold": 1
+      }
+    ]
+  },
+  "crosswalk": [
+    {
+      "risk_id": "R09",
+      "class_id": "C",
+      "element_id": "C.1",
+      "attribute_id": "C.1.a",
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "Resources > Schedule."
+    },
+    {
+      "risk_id": "R10",
+      "class_id": "C",
+      "element_id": "C.2",
+      "attribute_id": "C.2.c",
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "Contract > Dependencies (external dependencies); check fit for internal task links."
+    },
+    {
+      "risk_id": "R11",
+      "class_id": "A",
+      "element_id": "A.3",
+      "attribute_id": "A.3.b",
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "Code and Unit Test > Testing."
+    },
+    {
+      "risk_id": "R12",
+      "class_id": "C",
+      "element_id": "C.1",
+      "attribute_id": "C.1.b",
+      "reviewed": false,
+      "reviewed_by": null,
+      "mapping_note": "Resources > Staff."
+    }
+  ],
+  "trigger_events": {
+    "R03": "Scope creep and re-estimation occur because requirements are not yet approved or are still changing."
+  }
+}

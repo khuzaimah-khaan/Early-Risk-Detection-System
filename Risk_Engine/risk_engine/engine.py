@@ -16,7 +16,7 @@ from .historical_similarity import (SimilarityError, build_reference, compare_pr
 from .indicator_matcher import match_risks, normalize_indicators
 from .knowledge_base import KnowledgeBase, load_kb
 from .mitigation_retriever import get_mitigations
-from .scoring_engine import NOT_ASSESSED, get_config, score_candidate
+from .scoring_engine import NOT_ASSESSED, calculate_score, classify_score, get_config, score_candidate
 from .sei_mapper import map_risk
 
 LEVEL_ORDER = ["Critical", "High", "Medium", "Low", "Not assessed"]
@@ -64,7 +64,23 @@ def _finding(cand: Dict[str, Any], risk: Dict[str, Any], assessment: Dict[str, A
         "potential_consequences": cand["potential_impacts"], "potential_impacts": cand["potential_impacts"],
         "contributing_factors": cand["contributing_factors"], "matched_factors": cand["matched_factors"],
         "evidence": evidence, "recommendations": recs,
+        "corroboration_notes": cand.get("corroboration_notes", []),
     }
+
+
+def apply_reviewer_scores(finding: Dict[str, Any], likelihood: int, impact: int, reason: str = "",
+                          cfg: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Return a copy of ``finding`` rated by a human reviewer.  Scoring stays inside the engine."""
+    cfg = cfg or get_config()
+    score = calculate_score(likelihood, impact, cfg)
+    level = classify_score(score, cfg)
+    approved = bool(cfg["bands"]["approved"])
+    note = f" ({reason})" if reason else ""
+    return {**finding, "likelihood": likelihood, "impact": impact, "score": score, "level": level, "risk_level": level,
+            "level_status": "approved" if approved else "provisional", "assessment_status": "assessed",
+            "status": "candidate_assessed", "assessment_basis": "reviewer_override",
+            "rationale": f"{finding['title']}: likelihood {likelihood} and impact {impact} were set by a human reviewer{note}; "
+                         f"score = {likelihood} x {impact} = {score} -> {level}."}
 
 
 def assess_project(project: Optional[Dict[str, Any]], indicators: List[Dict[str, Any]], *,

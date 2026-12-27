@@ -84,7 +84,10 @@ def validate_evidence(document_text, indicators):
             ),
             "checks": evidence_checks
         })
-        
+
+    return validation_results
+
+
 def validate_docx_evidence(document_text, indicators):
     """
     Validate DOCX evidence using paragraph references.
