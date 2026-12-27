@@ -1,38 +1,254 @@
-import {useEffect,useState} from 'react';
-import {Link,NavLink,Route,Routes,useLocation,useNavigate,useParams} from 'react-router-dom';
-import {Activity,AlertTriangle,ArrowDownToLine,ArrowLeft,ArrowRight,BookOpen,BriefcaseBusiness,CheckCircle2,ChevronDown,ClipboardList,Clock3,CloudUpload,FileCheck2,FileText,Filter,FolderKanban,Gauge,Layers3,Lightbulb,Menu,Plus,RefreshCw,Search,Settings,Shield,ShieldAlert,Sparkles,X} from 'lucide-react';
-import {api} from './api';import type {Assessment,Dashboard,DocumentRecord,Project,Report,RiskFinding} from './types';
-import {AssessmentNotes,DocumentList,MetricsPanel,MitigationList,ReportView,RiskBody,SourceBadge,isRunning,severityClass} from './components';
-const queryProject=()=>new URLSearchParams(window.location.search).get('project')||'';
-function Shell({children}:{children:React.ReactNode}){const [mobile,setMobile]=useState(false);const loc=useLocation();const title=loc.pathname==='/'?'Portfolio overview':loc.pathname.split('/')[1]?.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'Workspace';return <div className="shell"><aside className={`sidebar ${mobile?'show':''}`}><div className="brand"><div className="brandmark"><Activity/></div><div><b>EARLY RISK</b><small>SOFTWARE PROJECT INTELLIGENCE</small></div><button className="close-nav" onClick={()=>setMobile(false)}><X/></button></div><div className="workspace"><div className="workspace-icon">ER</div><div><b>Project workspace</b><small>Risk intelligence platform</small></div><ChevronDown size={15}/></div><nav><label>WORKSPACE</label><NavLink end to="/"><Gauge/>Overview</NavLink><NavLink to="/projects"><FolderKanban/>Projects</NavLink><NavLink to="/documents"><FileText/>Documents & evidence</NavLink><NavLink to="/assessment"><ClipboardList/>Assessments</NavLink><label>RISK MANAGEMENT</label><NavLink to="/risk-register"><ShieldAlert/>Risk register</NavLink><NavLink to="/recommendations"><Lightbulb/>Recommendations</NavLink><NavLink to="/reports"><Layers3/>Reports & audit</NavLink></nav><div className="side-bottom"><div className="guide"><BookOpen/><b>Evidence-led decisions</b><p>Every finding should be traceable to its source and reviewed before action.</p><a href="https://www.sei.cmu.edu/library/taxonomy-based-risk-identification/" target="_blank" rel="noreferrer">SEI taxonomy reference ↗</a></div><NavLink to="/settings"><Settings/>Settings & API</NavLink><div className="profile"><div className="avatar">PM</div><div><b>Project analyst</b><small>Workspace member</small></div></div></div></aside><main className="main"><header className="topbar"><button className="mobile-menu" onClick={()=>setMobile(!mobile)}><Menu/></button><div className="breadcrumb">Workspace <span>/</span> <b>{title}</b></div><div className="topright"><div className="connection"><i/> API-driven workspace</div><button className="topicon" title="Refresh" onClick={()=>window.location.reload()}><RefreshCw/></button><div className="avatar">PM</div></div></header><div className="content">{children}</div><footer>EARLY RISK <span>Evidence first · Human-reviewed · Explainable decisions</span><span>Frontend interface · Backend-powered intelligence</span></footer></main></div>}
-function Header({eyebrow,title,desc,action}:{eyebrow:string;title:string;desc:string;action?:React.ReactNode}){return <div className="pagehead"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{desc}</p></div>{action&&<div className="head-action">{action}</div>}</div>}
-function Panel({title,sub,action,children}:{title:string;sub?:string;action?:React.ReactNode;children:React.ReactNode}){return <section className="panel"><div className="panelhead"><div><h2>{title}</h2>{sub&&<p>{sub}</p>}</div>{action}</div>{children}</section>}
-function Empty({icon:Icon=FileCheck2,title,desc,action}:{icon?:any;title:string;desc:string;action?:React.ReactNode}){return <div className="empty"><div className="empty-icon"><Icon/></div><h3>{title}</h3><p>{desc}</p>{action}</div>}
-function ErrorBox({error,onRetry}:{error:string;onRetry?:()=>void}){return <div className="errorbox"><AlertTriangle/><div><b>Could not load live data</b><p>{error}</p>{onRetry&&<button className="btn small" onClick={onRetry}>Try again</button>}</div></div>}
-function Stat({label,value,sub,icon:Icon}:{label:string;value:string|number;sub:string;icon:any}){return <div className="stat"><div className="statlabel">{label}<span><Icon/></span></div><strong>{value}</strong><small>{sub}</small></div>}
-function Overview(){const [projects,setProjects]=useState<Project[]>([]);const [stats,setStats]=useState<Dashboard|null>(null);const [busy,setBusy]=useState(true);const [error,setError]=useState('');const load=()=>{setBusy(true);setError('');api.dashboard().then(setStats).catch(e=>setError(e.message));api.projects().then(setProjects).catch(e=>setError(e.message)).finally(()=>setBusy(false))};useEffect(load,[]);return <><Header eyebrow="PORTFOLIO MONITORING" title="See risk before it becomes a problem." desc="A single view of your software projects, assessment activity and decisions requiring attention." action={<Link className="btn primary" to="/projects"><Plus/> New project</Link>}/>{error&&<ErrorBox error={error} onRetry={load}/>}<div className="statgrid"><Stat label="Active projects" value={busy?'—':projects.length} sub="Projects returned by your backend" icon={BriefcaseBusiness}/><Stat label="Latest findings" value={stats?.latest_findings??'—'} sub={stats?`From ${stats.assessed_projects} assessed project(s)`:'Loading'} icon={ShieldAlert}/><Stat label="Awaiting review" value={stats?.awaiting_review??'—'} sub="Findings with no human decision yet" icon={Clock3}/><Stat label="Evidence validity" value={stats?.evidence_validity_pct!=null?`${stats.evidence_validity_pct}%`:'—'} sub={stats?.statements_extracted?`${stats.statements_validated} of ${stats.statements_extracted} excerpts found in source`:'No documents analysed yet'} icon={FileCheck2}/></div><div className="banner"><div className="bannericon"><Shield/></div><div><b>Evidence-led risk assessment</b><p>Risk scores, SEI mappings, model outputs and recommendations are displayed from backend assessment results. Missing information is shown as a gap—not treated as proof of risk.</p></div><span className="livepill">LIVE DATA</span></div><div className="twocol"><Panel title="Your projects" sub="Select a project to view its documents and latest assessment" action={<Link className="textlink" to="/projects">All projects <ArrowRight/></Link>}>{busy?<div className="loading">Loading projects…</div>:projects.length?<div className="projectlist">{projects.slice(0,5).map(p=><Link className="projectrow" to={`/projects/${p.id}`} key={p.id}><div className="projecticon"><FolderKanban/></div><div className="grow"><b>{p.name}</b><small>{p.domain||p.methodology||'Software project'} · {p.phase||'Phase not specified'}</small></div><span className="tag">{p.status||'Active'}</span><ArrowRight/></Link>)}</div>:<Empty icon={FolderKanban} title="No projects yet" desc="Create a project to start collecting context, documents and risk assessments." action={<Link className="btn primary" to="/projects"><Plus/> Create project</Link>}/>}</Panel><Panel title="Assessment workflow" sub="The frontend coordinates the workflow; analysis is performed by backend services"><div className="workflow">{[['01','Project context','Scope, team, phase and constraints'],['02','Documents & inputs','Plans, requirements, schedules, meeting notes'],['03','Backend analysis','Extraction, evidence consolidation and risk mapping'],['04','Review & action','Validate findings and track mitigations']].map(([n,t,d])=><div className="workflowrow" key={n}><span>{n}</span><div><b>{t}</b><small>{d}</small></div></div>)}</div></Panel></div></>}
-function Projects(){const [items,setItems]=useState<Project[]>([]),[error,setError]=useState(''),[loading,setLoading]=useState(true),[show,setShow]=useState(false),[name,setName]=useState(''),[description,setDescription]=useState(''),[domain,setDomain]=useState(''),[methodology,setMethodology]=useState('Agile'),[phase,setPhase]=useState(''),[saving,setSaving]=useState(false);const load=()=>{setLoading(true);api.projects().then(setItems).catch(e=>setError(e.message)).finally(()=>setLoading(false))};useEffect(load,[]);async function create(e:React.FormEvent){e.preventDefault();setSaving(true);try{await api.createProject({name,description,domain,methodology,phase});setShow(false);setName('');setDescription('');setDomain('');setPhase('');load()}catch(e:any){setError(e.message)}finally{setSaving(false)}}return <><Header eyebrow="PROJECT WORKSPACES" title="Projects" desc="Create and manage the project context used by the backend risk assessment services." action={<button className="btn primary" onClick={()=>setShow(true)}><Plus/> Create project</button>}/>{error&&<ErrorBox error={error} onRetry={load}/>}<Panel title="Project portfolio" sub={`${items.length} project(s) returned by the API`}>{loading?<div className="loading">Loading…</div>:items.length?<div className="tablewrap"><table><thead><tr><th>PROJECT</th><th>DOMAIN</th><th>METHODOLOGY</th><th>PHASE</th><th>STATUS</th><th/></tr></thead><tbody>{items.map(p=><tr key={p.id}><td><b>{p.name}</b><small>{p.id}</small></td><td>{p.domain||'—'}</td><td>{p.methodology||'—'}</td><td>{p.phase||'—'}</td><td><span className="tag">{p.status||'Active'}</span></td><td><Link className="textlink" to={`/projects/${p.id}`}>Open <ArrowRight/></Link></td></tr>)}</tbody></table></div>:<Empty icon={FolderKanban} title="Your project portfolio is empty" desc="Add a software project before uploading its plans, requirements or other evidence." action={<button className="btn primary" onClick={()=>setShow(true)}><Plus/> Create project</button>}/>}</Panel>{show&&<div className="modalback"><form className="modal" onSubmit={create}><div className="modalhead"><div><span className="eyebrow">NEW WORKSPACE</span><h2>Create project</h2></div><button type="button" className="iconbutton" onClick={()=>setShow(false)}><X/></button></div><label>Project name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Customer portal modernization"/></label><label>Project domain<input value={domain} onChange={e=>setDomain(e.target.value)} placeholder="e.g. Healthcare, fintech, e-commerce"/></label><label>Development methodology<select value={methodology} onChange={e=>setMethodology(e.target.value)}><option>Agile</option><option>Scrum</option><option>Waterfall</option><option>Hybrid</option><option>Other / Not specified</option></select></label><label>Current phase<select value={phase} onChange={e=>setPhase(e.target.value)}><option value="">Not specified</option><option>Planning</option><option>Requirements</option><option>Design</option><option>Development</option><option>Testing</option><option>Deployment</option><option>Maintenance</option></select></label><label>Project description<textarea value={description} onChange={e=>setDescription(e.target.value)} rows={3} placeholder="Purpose, objectives, scope and known constraints…"/></label><div className="modalactions"><button type="button" className="btn" onClick={()=>setShow(false)}>Cancel</button><button className="btn primary" disabled={saving}>{saving?'Creating…':'Create project'}</button></div></form></div>}</>}
-function ProjectDetail(){
- const {id=''}=useParams();const [project,setProject]=useState<Project|null>(null),[docs,setDocs]=useState<DocumentRecord[]>([]),[assessment,setAssessment]=useState<Assessment|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[saved,setSaved]=useState(false),[reload,setReload]=useState(0);
- const [metrics,setMetrics]=useState({team_size:'',requirements_count:'',requirements_changes:'',planned_duration_months:'',budget_estimate:'',technology_stack:'',external_dependencies:'',project_notes:''});
- const refreshDocs=()=>{api.documents(id).then(setDocs).catch(e=>setError(e.message))};
- const load=()=>{setLoading(true);setError('');Promise.all([api.projects(),api.documents(id),api.latestAssessment(id)]).then(([ps,ds,a])=>{setProject(ps.find(p=>p.id===id)||null);setDocs(ds);setAssessment(a)}).catch(e=>setError(e.message)).finally(()=>setLoading(false))};useEffect(load,[id]);const nav=useNavigate();
- async function saveMetrics(e:React.FormEvent){e.preventDefault();setSaving(true);setSaved(false);try{const payload:any={};Object.entries(metrics).forEach(([k,v])=>{if(v.trim()!=='')payload[k]=['team_size','requirements_count','requirements_changes','planned_duration_months'].includes(k)?Number(v):v});await api.saveMetrics(id,payload);setSaved(true);setReload(n=>n+1)}catch(e:any){setError(e.message)}finally{setSaving(false)}}
- if(loading)return <div className="loading">Loading project…</div>;return <><button className="backlink" onClick={()=>nav('/projects')}><ArrowLeft/> All projects</button>{error&&<ErrorBox error={error} onRetry={load}/>}<Header eyebrow="PROJECT WORKSPACE" title={project?.name||'Project not found'} desc={project?.description||'Project context, uploaded source material and assessment history.'} action={<Link className="btn primary" to={`/documents?project=${id}`}><CloudUpload/> Manage documents</Link>}/><div className="statgrid"><Stat label="Documents" value={docs.length} sub="Uploaded source files" icon={FileText}/><Stat label="Latest assessment" value={assessment?.status||'Not run'} sub={assessment?`Run ${assessment.id}`:'No assessment yet'} icon={ClipboardList}/><Stat label="Project phase" value={project?.phase||'—'} sub="From project profile" icon={Activity}/><Stat label="Methodology" value={project?.methodology||'—'} sub="From project profile" icon={Layers3}/></div>
- <Panel title="Quick project snapshot" sub="Enter known facts even when formal project documents are incomplete. These inputs are sent to the backend as structured project context."><form onSubmit={saveMetrics}><div className="formgrid"><label>Team size<input type="number" min="0" value={metrics.team_size} onChange={e=>setMetrics({...metrics,team_size:e.target.value})} placeholder="e.g. 6"/></label><label>Total requirements<input type="number" min="0" value={metrics.requirements_count} onChange={e=>setMetrics({...metrics,requirements_count:e.target.value})} placeholder="e.g. 48"/></label><label>Known requirement changes<input type="number" min="0" value={metrics.requirements_changes} onChange={e=>setMetrics({...metrics,requirements_changes:e.target.value})} placeholder="e.g. 7"/></label><label>Planned duration (months)<input type="number" min="0" step="0.5" value={metrics.planned_duration_months} onChange={e=>setMetrics({...metrics,planned_duration_months:e.target.value})} placeholder="e.g. 5"/></label><label>Budget estimate<input value={metrics.budget_estimate} onChange={e=>setMetrics({...metrics,budget_estimate:e.target.value})} placeholder="Amount and currency, if known"/></label><label>Technology stack<input value={metrics.technology_stack} onChange={e=>setMetrics({...metrics,technology_stack:e.target.value})} placeholder="e.g. React, FastAPI, PostgreSQL"/></label><label className="widefield">External dependencies<input value={metrics.external_dependencies} onChange={e=>setMetrics({...metrics,external_dependencies:e.target.value})} placeholder="Vendors, APIs, approvals, third-party services…"/></label><label className="widefield">Rough notes / known concerns<textarea rows={3} value={metrics.project_notes} onChange={e=>setMetrics({...metrics,project_notes:e.target.value})} placeholder="Enter incomplete information, concerns, assumptions or rough project facts. Backend should preserve these as user-provided context and assess uncertainty."/></label></div><div className="formfoot">{saved&&<span className="successnote"><CheckCircle2/> Snapshot saved to backend</span>}<button className="btn primary" disabled={saving}>{saving?'Saving…':'Save project snapshot'}</button></div></form></Panel>
- <MetricsPanel projectId={id} reload={reload}/>
- <div className="twocol"><Panel title="Project documents" sub="Original files and processing status">{docs.length?<DocumentList docs={docs} onChange={refreshDocs}/>:<Empty title="No documents uploaded" desc="Upload project plans, requirements, schedules, risk registers, meeting minutes or other relevant material." action={<Link className="btn primary" to={`/documents?project=${id}`}><CloudUpload/> Upload documents</Link>}/>}</Panel><Panel title="Latest assessment" sub="Analysis result from backend">{assessment?<><div className="assessmentbox"><span className="tag">{assessment.status}</span><h3>{assessment.findings?.length??'—'} findings</h3><p>{assessment.summary||'Assessment summary has not been supplied.'}</p><Link className="btn primary" to={`/assessment?project=${id}`}>Open assessment <ArrowRight/></Link></div></>:<Empty icon={ClipboardList} title="No assessment available" desc="Upload source documents and start an assessment when the backend is ready." action={<Link className="btn" to={`/assessment?project=${id}`}>Go to assessments</Link>}/>}</Panel></div></>;
+import type {
+  Assessment,
+  Dashboard,
+  DocumentRecord,
+  ImportPreview,
+  Indicator,
+  MetricsData,
+  Project,
+  Report,
+  RiskFinding
+} from './types';
+
+const BASE = (
+  import.meta.env.VITE_API_BASE_URL ||
+  'http://127.0.0.1:8000/api/v1'
+).replace(/\/$/, '');
+
+async function request<T>(
+  path: string,
+  init: RequestInit = {}
+): Promise<T> {
+  const headers = new Headers(init.headers);
+
+  if (!(init.body instanceof FormData)) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  const response = await fetch(`${BASE}${path}`, {
+    ...init,
+    headers
+  });
+
+  if (!response.ok) {
+    let detail = '';
+
+    try {
+      const body = await response.json();
+      detail = body.detail || body.message || JSON.stringify(body);
+    } catch {
+      detail = await response.text();
+    }
+
+    throw new Error(
+      `${response.status} ${response.statusText}${detail ? `: ${detail}` : ''}`
+    );
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  return response.json();
 }
-function Documents(){const params=new URLSearchParams(window.location.search);const [projects,setProjects]=useState<Project[]>([]),[projectId,setProjectId]=useState(params.get('project')||''),[docs,setDocs]=useState<DocumentRecord[]>([]),[files,setFiles]=useState<File[]>([]),[category,setCategory]=useState('Other / Unknown'),[error,setError]=useState(''),[busy,setBusy]=useState(false),[rejected,setRejected]=useState<string[]>([]),[picker,setPicker]=useState(0);useEffect(()=>{api.projects().then(p=>{setProjects(p);if(!projectId&&p[0])setProjectId(p[0].id)}).catch(e=>setError(e.message))},[]);const load=()=>{if(projectId)api.documents(projectId).then(setDocs).catch(e=>setError(e.message))};useEffect(()=>{setDocs([]);setRejected([]);setError('');load()},[projectId]);async function upload(){if(!projectId||!files.length)return;setBusy(true);setError('');setRejected([]);try{const out=await api.upload(projectId,files,category);setRejected((out.errors||[]).map((x:any)=>`${x.file_name}: ${x.detail}`));setFiles([]);setPicker(n=>n+1);load()}catch(e:any){setError(e.message)}finally{setBusy(false)}}return <><Header eyebrow="SOURCE MATERIAL" title="Documents & evidence" desc="Upload project artefacts. The backend extracts and analyses relevant information across the complete document—not only the selected document category."/><div className="banner"><div className="bannericon"><Shield/></div><div><b>Document category is guidance, not a filter</b><p>A requirements document may contain schedule, staffing or technology signals too. The analysis service should inspect all relevant content and preserve source/page/section references.</p></div></div>{error&&<ErrorBox error={error} onRetry={load}/>}<div className="twocol uploadgrid"><Panel title="Upload source documents" sub="Select a project and add one or more files"><label>Project<select value={projectId} onChange={e=>setProjectId(e.target.value)}><option value="">Select project</option>{projects.map(p=><option value={p.id} key={p.id}>{p.name}</option>)}</select></label><label>Document type <span className="muted">(optional guidance)</span><select value={category} onChange={e=>setCategory(e.target.value)}>{['Other / Unknown','Project proposal','Project plan','Software Requirements Specification (SRS)','Schedule','Risk register','Budget / resources','Architecture / design','Testing / quality plan','Meeting minutes','Contract / SLA','Other'].map(x=><option key={x}>{x}</option>)}</select></label><label className="dropzone"><CloudUpload/><b>Choose documents to upload</b><span>PDF, DOCX or XLSX, up to 15 MB each</span><input key={picker} type="file" accept=".pdf,.docx,.xlsx" multiple onChange={e=>setFiles(Array.from(e.target.files||[]))}/></label>{files.length>0&&<div className="selectedfiles">{files.map(f=><div key={f.name}><FileText/><span>{f.name}</span><small>{(f.size/1024/1024).toFixed(1)} MB</small></div>)}</div>}<button className="btn primary full" disabled={!projectId||!files.length||busy} onClick={upload}>{busy?'Uploading…':`Upload ${files.length||''} document(s)`}</button>{rejected.map(x=><div className="warnnote" key={x}><AlertTriangle/>{x}</div>)}</Panel><Panel title="Uploaded documents" sub="Analyse sends the document text to Gemini; every quoted excerpt is then checked against the file">{docs.length?<DocumentList docs={docs} onChange={load}/>:<Empty title="No uploaded documents" desc="Choose a project to view its uploaded files. Original source documents remain the evidence reference."/>}</Panel></div></>}
-function AssessmentPage(){const [projects,setProjects]=useState<Project[]>([]),[projectId,setProjectId]=useState(new URLSearchParams(window.location.search).get('project')||''),[assessment,setAssessment]=useState<Assessment|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');useEffect(()=>{api.projects().then(p=>{setProjects(p);if(!projectId&&p[0])setProjectId(p[0].id)}).catch(e=>setError(e.message))},[]);const load=()=>{if(projectId)api.latestAssessment(projectId).then(setAssessment).catch(e=>{setAssessment(null);setError(e.message)})};useEffect(()=>{setAssessment(null);setError('');load()},[projectId]);useEffect(()=>{if(!isRunning(assessment))return;const t=window.setTimeout(load,1500);return()=>window.clearTimeout(t)},[assessment]);async function run(){setBusy(true);setError('');try{await api.runAssessment(projectId);load()}catch(e:any){setError(e.message)}finally{setBusy(false)}}return <><Header eyebrow="ASSESSMENT CONTROL" title="Assessments" desc="Initiate and monitor backend analysis runs. The risk engine, ML inference and research-backed recommendation services execute outside the frontend."/><Panel title="Start an assessment" sub="Choose a project with source documents and relevant project context"><div className="inlineform"><label className="grow">Project<select value={projectId} onChange={e=>setProjectId(e.target.value)}><option value="">Select project</option>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><button className="btn primary" disabled={!projectId||busy||isRunning(assessment)} onClick={run}><Sparkles/>{busy?'Starting…':isRunning(assessment)?'Running…':'Run assessment'}</button></div><p className="muted smallnote">Unanalysed documents are sent for extraction first. Each run is stored separately; earlier results and reviews are kept.</p></Panel>{error&&<ErrorBox error={error} onRetry={load}/>}<Panel title="Latest assessment" sub="Selected project's most recent backend result">{assessment?<><div className="assessmenttop"><div><span className="eyebrow">ASSESSMENT ID</span><h3>{assessment.id}</h3><p>{assessment.created_at||'Creation time not supplied'}</p></div><span className="tag">{assessment.status}</span></div><div className="statgrid compact"><Stat label="Candidate findings" value={assessment.findings?.length??'—'} sub="Returned by analysis service" icon={ShieldAlert}/><Stat label="Data gaps" value={assessment.data_gaps?.length??'—'} sub="Missing or unclear inputs" icon={AlertTriangle}/><Stat label="Model output" value="Not used" sub="ML stays an experiment" icon={Activity}/><Stat label="Limitations" value={assessment.limitations?.length??'—'} sub="Declared by backend" icon={FileCheck2}/></div><AssessmentNotes assessment={assessment}/><div className="notice"><b>Interpretation:</b> model output, evidence confidence, likelihood, impact and review status are distinct measures. Do not treat them as interchangeable.</div><div className="actionsrow"><Link className="btn primary" to={`/risk-register?project=${projectId}`}>Open risk register <ArrowRight/></Link></div></>:<Empty icon={ClipboardList} title="No assessment yet" desc="Add project metrics or upload a document, then run an assessment."/>}</Panel></>}
-function RiskRegister(){const [projects,setProjects]=useState<Project[]>([]),[projectId,setProjectId]=useState(queryProject()),[assessment,setAssessment]=useState<Assessment|null>(null),[risks,setRisks]=useState<RiskFinding[]>([]),[error,setError]=useState(''),[loading,setLoading]=useState(false),[filter,setFilter]=useState('All');useEffect(()=>{api.projects().then(p=>{setProjects(p);if(!projectId&&p[0])setProjectId(p[0].id)}).catch(e=>setError(e.message))},[]);useEffect(()=>{if(!projectId)return;setLoading(true);setError('');setRisks([]);api.latestAssessment(projectId).then(a=>{setAssessment(a);setRisks(a?.findings||[])}).catch(e=>setError(e.message)).finally(()=>setLoading(false))},[projectId]);const shown=risks.filter(r=>filter==='All'||r.level===filter);return <><Header eyebrow="RISK IDENTIFICATION & REVIEW" title="Risk register" desc="A traceable register of candidate risks returned by the assessment service. Validate each finding before treating it as a confirmed project risk."/><div className="filterbar"><label>Project<select value={projectId} onChange={e=>setProjectId(e.target.value)}>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><label>Severity<select value={filter} onChange={e=>setFilter(e.target.value)}>{['All','Critical','High','Medium','Low','Not assessed'].map(x=><option>{x}</option>)}</select></label><div className="grow"/><span className="muted">{assessment?`Assessment ${assessment.id} · ${assessment.status}`:'No assessment selected'}</span></div>{error&&<ErrorBox error={error}/>}<Panel title="Identified risk findings" sub={`${shown.length} finding(s) · Severity and taxonomy are supplied by backend`}>{loading?<div className="loading">Loading risk findings…</div>:shown.length?<div className="risklist">{shown.map(r=><Link to={`/risk-register/${r.id}`} className="riskrow" key={r.id}><div className={`riskdot ${(r.level||'unknown').toLowerCase().replace(' ','-')}`}/><div className="grow"><b>{r.title}</b> <SourceBadge source={r.source_label}/><p>{r.summary||r.rationale||'No explanation supplied.'}</p><small>{r.category||'Category not supplied'} · {r.sei_class||'SEI mapping pending'} · {r.evidence?.length||0} evidence item(s)</small></div><span className={severityClass(r.level)}>{r.level||'Not assessed'}</span><span className="tag">{r.status||r.sei_mapping_status||'Review required'}</span><ArrowRight/></Link>)}</div>:<Empty icon={ShieldAlert} title="No risk findings to display" desc="Select a project with a completed assessment. The frontend does not invent findings or calculate risk levels when the backend has no result."/>}</Panel></>}
-function RiskDetail(){
- const {id=''}=useParams();
- const [risk,setRisk]=useState<RiskFinding|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true);
- useEffect(()=>{setLoading(true);setError('');api.risk(id).then(setRisk).catch(e=>setError(e.message)).finally(()=>setLoading(false))},[id]);
- return <><button className="backlink" onClick={()=>history.back()}><ArrowLeft/> Back to register</button>{error&&<ErrorBox error={error}/>}<Header eyebrow="RISK DETAIL & EVIDENCE" title={risk?.title||'Risk finding'} desc={risk?.summary||'Finding details, evidence and review history.'}/>{loading?<div className="loading">Loading…</div>:risk?<RiskBody risk={risk} onSaved={setRisk} onError={setError}/>:<Empty title="Finding not available" desc="Open a completed assessment and select a finding from its register."/>}</>;
-}
-function Recommendations(){const [projects,setProjects]=useState<Project[]>([]),[projectId,setProjectId]=useState(queryProject()),[assessment,setAssessment]=useState<Assessment|null>(null),[error,setError]=useState('');useEffect(()=>{api.projects().then(p=>{setProjects(p);if(!projectId&&p[0])setProjectId(p[0].id)}).catch(e=>setError(e.message))},[]);useEffect(()=>{if(!projectId)return;setAssessment(null);setError('');api.latestAssessment(projectId).then(setAssessment).catch(e=>setError(e.message))},[projectId]);const findings=assessment?.findings||[];return <><Header eyebrow="DECISION SUPPORT" title="Recommendations" desc="Mitigation, monitoring and management actions recorded in the project knowledge base for each identified risk."/><div className="filterbar"><label>Project<select value={projectId} onChange={e=>setProjectId(e.target.value)}>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><span className="muted">Actions come from the knowledge base; none are generated.</span></div>{error&&<ErrorBox error={error}/>}<div className="banner"><div className="bannericon"><Lightbulb/></div><div><b>Check the source before acting</b><p>The actions come from the team's Pressman-style risk table. They have not been validated by research on your project, so treat them as options for review.</p></div></div>{findings.length?<div className="recommendationlist">{findings.map(f=><Panel key={f.id} title={f.title} sub={`${f.level} · ${f.status}`} action={<Link className="textlink" to={`/risk-register/${f.id}`}>Open risk <ArrowRight/></Link>}>{f.recommendations?.length?<MitigationList items={f.recommendations}/>:<p className="muted">No reviewed mitigation exists for this risk yet.</p>}</Panel>)}</div>:<Empty icon={Lightbulb} title="No recommendations yet" desc="Run an assessment for this project. Recommendations appear with the identified risks."/>}</>}
-function Reports(){const [projects,setProjects]=useState<Project[]>([]),[id,setId]=useState(queryProject()),[error,setError]=useState(''),[data,setData]=useState<Report|null>(null);useEffect(()=>{api.projects().then(p=>{setProjects(p);if(!id&&p[0])setId(p[0].id)}).catch(e=>setError(e.message))},[]);async function load(){try{setError('');setData(await api.report(id))}catch(e:any){setData(null);setError(e.message)}}return <><Header eyebrow="REPORTING & AUDITABILITY" title="Reports & audit" desc="The latest completed assessment with its evidence, review decisions, rule versions and limitations."/><Panel title="Assessment report" sub="Built by the backend from stored results"><div className="inlineform"><label className="grow">Project<select value={id} onChange={e=>{setId(e.target.value);setData(null)}}>{projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><button className="btn primary" onClick={load} disabled={!id}><ArrowDownToLine/> Retrieve report</button></div>{error&&<ErrorBox error={error}/>}{data&&<ReportView report={data}/>}</Panel></>}
-function SettingsPage(){return <><Header eyebrow="CONFIGURATION" title="Settings & API connection" desc="Configure the frontend connection to your team's FastAPI backend. The frontend contains no independent risk engine or seeded assessment results."/><Panel title="API configuration" sub="Set values in the .env file at the project root, then restart Vite"><div className="codebox">VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1</div><p className="muted">Current API base: <b>{api.base}</b></p></Panel><Panel title="Backend integration contract" sub="Endpoints this interface calls"><div className="tablewrap"><table><thead><tr><th>Frontend capability</th><th>Expected endpoint</th><th>Backend responsibility</th></tr></thead><tbody>{[['Project list/create','GET/POST /projects','Persist project profile'],['Document list/upload','GET/POST /projects/{id}/documents','Store files, parse and track status'],['Start assessment','POST /projects/{id}/assessments','Orchestrate extraction and analysis'],['Latest assessment','GET /projects/{id}/assessments/latest','Return status, findings and data gaps'],['Metrics and import','GET/POST /projects/{id}/metrics, /metrics/import','Validate, preview and store project figures'],['Document analysis','POST /documents/{id}/extract','Extract statements and check every excerpt'],['Risk findings','GET /assessments/{id}/risks','Return traceable risk records'],['Human review','POST /risks/{id}/review','Persist reviewer decisions'],['Report','GET /projects/{id}/report','Generate selected assessment report']].map(r=><tr><td><b>{r[0]}</b></td><td><code>{r[1]}</code></td><td>{r[2]}</td></tr>)}</tbody></table></div><div className="notice">Recommendations are returned inside each risk finding. The full contract is in the API documentation at /docs on the backend.</div></Panel><Panel title="Important product boundaries"><ul className="bulletlist"><li>Dataset and ML training/inference remain backend responsibilities. UI only displays model name, version, output and limitations.</li><li>SEI taxonomy, Pressman-derived categories and dataset categories must be clearly distinguished and labelled with their source.</li><li>Risk scoring and likelihood/impact calculations are performed by the approved backend method.</li><li>Mitigations come only from the reviewed knowledge base; research retrieval is not part of this version.</li><li>Document analysis should inspect relevant content across document types; category selection is optional metadata only.</li></ul></Panel></>}
-export default function App(){return <Shell><Routes><Route path="/" element={<Overview/>}/><Route path="/projects" element={<Projects/>}/><Route path="/projects/:id" element={<ProjectDetail/>}/><Route path="/documents" element={<Documents/>}/><Route path="/assessment" element={<AssessmentPage/>}/><Route path="/risk-register" element={<RiskRegister/>}/><Route path="/risk-register/:id" element={<RiskDetail/>}/><Route path="/recommendations" element={<Recommendations/>}/><Route path="/reports" element={<Reports/>}/><Route path="/settings" element={<SettingsPage/>}/><Route path="*" element={<Overview/>}/></Routes></Shell>}
+
+const enc = encodeURIComponent;
+
+const importForm = (
+  file: File,
+  asOf: string,
+  dateOrder: string,
+  mapping?: Record<string, string>
+) => {
+  const form = new FormData();
+
+  form.append('file', file);
+  form.append('as_of', asOf);
+  form.append('date_order', dateOrder);
+
+  if (mapping) {
+    form.append('mapping', JSON.stringify(mapping));
+  }
+
+  return form;
+};
+
+const unwrap = <T,>(x: any): T =>
+  (Array.isArray(x) ? x : (x?.items ?? x?.results ?? x?.data ?? x)) as T;
+
+export const api = {
+  base: BASE,
+
+  projects: async () =>
+    unwrap<Project[]>(await request<any>('/projects')),
+
+  createProject: (data: Partial<Project>) =>
+    request<Project>('/projects', {
+      method: 'POST',
+      body: JSON.stringify(data)
+    }),
+
+  // Get documents belonging to a project
+  documents: async (projectId: string) =>
+    unwrap<DocumentRecord[]>(
+      await request<any>(
+        `/documents/project/${enc(projectId)}`
+      )
+    ),
+
+  // Save project metrics
+  saveMetrics: (
+    projectId: string,
+    payload: Record<string, unknown>
+  ) =>
+    request<any>(`/projects/${enc(projectId)}/metrics`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+
+  // Upload project documents
+  upload: async (
+    projectId: string,
+    files: File[],
+    category: string
+  ) => {
+    const form = new FormData();
+
+    files.forEach(f => form.append('files', f));
+    form.append('category', category);
+
+    return request<any>(
+      `/projects/${enc(projectId)}/documents`,
+      {
+        method: 'POST',
+        body: form
+      }
+    );
+  },
+
+  latestAssessment: (projectId: string) =>
+    request<Assessment | null>(
+      `/projects/${enc(projectId)}/assessments/latest`
+    ),
+
+  runAssessment: (projectId: string) =>
+    request<any>(
+      `/projects/${enc(projectId)}/assessments`,
+      {
+        method: 'POST',
+        body: JSON.stringify({})
+      }
+    ),
+
+  risks: async (assessmentId: string) =>
+    unwrap<RiskFinding[]>(
+      await request<any>(
+        `/assessments/${enc(assessmentId)}/risks`
+      )
+    ),
+
+  review: (
+    riskId: string,
+    status: string,
+    note: string,
+    likelihood?: number,
+    impact?: number
+  ) =>
+    request<RiskFinding>(
+      `/risks/${enc(riskId)}/review`,
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          review_status: status,
+          reviewer_note: note,
+          likelihood,
+          impact
+        })
+      }
+    ),
+
+  report: (projectId: string) =>
+    request<Report>(`/projects/${enc(projectId)}/report`),
+
+  dashboard: () =>
+    request<Dashboard>('/dashboard'),
+
+  risk: (riskId: string) =>
+    request<RiskFinding>(`/risks/${enc(riskId)}`),
+
+  extract: (documentId: string) =>
+    request<{ indicators: Indicator[] }>(
+      `/documents/${enc(documentId)}/extract`,
+      { method: 'POST' }
+    ),
+
+  indicators: (documentId: string) =>
+    request<{ indicators: Indicator[] }>(
+      `/documents/${enc(documentId)}/indicators`
+    ),
+
+  deleteDocument: (documentId: string) =>
+    request<unknown>(
+      `/documents/${enc(documentId)}`,
+      { method: 'DELETE' }
+    ),
+
+  metrics: (projectId: string) =>
+    request<MetricsData>(
+      `/projects/${enc(projectId)}/metrics`
+    ),
+
+  deleteSnapshot: (
+    projectId: string,
+    snapshotId: string
+  ) =>
+    request<MetricsData>(
+      `/projects/${enc(projectId)}/metrics/${enc(snapshotId)}`,
+      { method: 'DELETE' }
+    ),
+
+  previewImport: (
+    projectId: string,
+    file: File,
+    asOf: string,
+    dateOrder: string,
+    mapping?: Record<string, string>
+  ) =>
+    request<ImportPreview>(
+      `/projects/${enc(projectId)}/metrics/import/preview`,
+      {
+        method: 'POST',
+        body: importForm(file, asOf, dateOrder, mapping)
+      }
+    ),
+
+  commitImport: (
+    projectId: string,
+    file: File,
+    asOf: string,
+    dateOrder: string,
+    mapping?: Record<string, string>
+  ) =>
+    request<unknown>(
+      `/projects/${enc(projectId)}/metrics/import`,
+      {
+        method: 'POST',
+        body: importForm(file, asOf, dateOrder, mapping)
+      }
+    ),
+
+  // Jira integration
+  jiraImport: (projectId: string, jiraUrl: string) => {
+    const form = new FormData();
+
+    form.append('jira_url', jiraUrl);
+
+    return request<any>(
+      `/projects/${enc(projectId)}/metrics/jira`,
+      {
+        method: 'POST',
+        body: form
+      }
+    );
+  }
+};

@@ -41,38 +41,354 @@ export function DocumentList({docs,onChange}:{docs:DocumentRecord[];onChange:()=
 
 /* ---------------------------------------------------------------- metrics */
 export function MetricsPanel({projectId,reload}:{projectId:string;reload:number}){
- const [data,setData]=useState<MetricsData|null>(null),[values,setValues]=useState<Record<string,string>>({}),[error,setError]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
- const [file,setFile]=useState<File|null>(null),[asOf,setAsOf]=useState(today()),[order,setOrder]=useState('dmy'),[preview,setPreview]=useState<ImportPreview|null>(null),[mapping,setMapping]=useState<Record<string,string>>({});
- useEffect(()=>{api.metrics(projectId).then(setData).catch(e=>setError(e.message))},[projectId,reload]);
- const run=async(job:()=>Promise<void>)=>{setBusy(true);setError('');setMessage('');try{await job()}catch(e:any){setError(e.message)}finally{setBusy(false)}};
- const save=(e:React.FormEvent)=>{e.preventDefault();run(async()=>{const payload:Record<string,number>={};Object.entries(values).forEach(([k,v])=>{if(v.trim()!=='')payload[k]=Number(v)});await api.saveMetrics(projectId,payload);setValues({});setData(await api.metrics(projectId));setMessage('Metrics saved.')})};
- const check=(map?:Record<string,string>)=>file&&run(async()=>{const p=await api.previewImport(projectId,file,asOf,order,map);setPreview(p);setMapping(p.mapping)});
- const commit=()=>file&&run(async()=>{await api.commitImport(projectId,file,asOf,order,mapping);setPreview(null);setFile(null);setData(await api.metrics(projectId));setMessage('Imported.')});
- const changeMapping=(field:string,column:string)=>{const next={...mapping,[field]:column};setMapping(next);check(next)};
- const remove=(id:string)=>run(async()=>{setData(await api.deleteSnapshot(projectId,id))});
+ const [data,setData]=useState<MetricsData|null>(null);
+ const [values,setValues]=useState<Record<string,string>>({});
+ const [error,setError]=useState('');
+ const [message,setMessage]=useState('');
+ const [busy,setBusy]=useState(false);
+
+ const [file,setFile]=useState<File|null>(null);
+ const [asOf,setAsOf]=useState(today());
+ const [order,setOrder]=useState('dmy');
+ const [preview,setPreview]=useState<ImportPreview|null>(null);
+ const [mapping,setMapping]=useState<Record<string,string>>({});
+
+ // Jira integration states
+ const [jiraUrl,setJiraUrl]=useState('');
+ const [jiraResult,setJiraResult]=useState<any>(null);
+
+ useEffect(()=>{
+  api.metrics(projectId).then(setData).catch(e=>setError(e.message));
+ },[projectId,reload]);
+
+ const run=async(job:()=>Promise<void>)=>{
+  setBusy(true);
+  setError('');
+  setMessage('');
+  try{
+   await job();
+  }catch(e:any){
+   setError(e.message);
+  }finally{
+   setBusy(false);
+  }
+ };
+
+ // Save manual metrics
+ const save=(e:React.FormEvent)=>{
+  e.preventDefault();
+  run(async()=>{
+   const payload:Record<string,number>={};
+   Object.entries(values).forEach(([k,v])=>{
+    if(v.trim()!=='')payload[k]=Number(v);
+   });
+   await api.saveMetrics(projectId,payload);
+   setValues({});
+   setData(await api.metrics(projectId));
+   setMessage('Metrics saved.');
+  });
+ };
+
+ // CSV / Excel preview
+ const check=(map?:Record<string,string>)=>file&&run(async()=>{
+  const p=await api.previewImport(projectId,file,asOf,order,map);
+  setPreview(p);
+  setMapping(p.mapping);
+ });
+
+ // CSV / Excel confirm import
+ const commit=()=>file&&run(async()=>{
+  await api.commitImport(projectId,file,asOf,order,mapping);
+  setPreview(null);
+  setFile(null);
+  setData(await api.metrics(projectId));
+  setMessage('Imported.');
+ });
+
+ const changeMapping=(field:string,column:string)=>{
+  const next={...mapping,[field]:column};
+  setMapping(next);
+  check(next);
+ };
+
+ // Jira connection and import
+ const connectJira=()=>run(async()=>{
+  const result=await api.jiraImport(projectId,jiraUrl.trim());
+
+  setJiraResult(result);
+
+  // Load the saved Jira metrics from backend
+  setData(await api.metrics(projectId));
+
+  setMessage('Jira metrics imported successfully.');
+ });
+
+ // Delete saved snapshot
+ const remove=(id:string)=>run(async()=>{
+  setData(await api.deleteSnapshot(projectId,id));
+ });
+
  const current=Object.entries(data?.metrics||{});
- return <section className="panel"><div className="panelhead"><div><h2>Project metrics</h2><p>Import a task export or enter figures. Leave unknown values blank: blank is not zero.</p></div></div>
-  {error&&<div className="warnnote"><AlertTriangle/>{error}</div>}{message&&<span className="successnote"><CheckCircle2/> {message}</span>}
-  <h3 className="subhead">Import CSV, XLSX, JSON or Microsoft Project XML (Jira CSV works)</h3>
-  <div className="formgrid">
-   <label className="widefield">File<input key={preview?'p':'n'+current.length} type="file" accept=".csv,.xlsx,.json,.xml" onChange={e=>{setFile(e.target.files?.[0]||null);setPreview(null)}}/></label>
-   <label>Status date (decides what is overdue)<input type="date" value={asOf} onChange={e=>{setAsOf(e.target.value);setPreview(null)}}/></label>
-   <label>Date order for 01/02/2026<select value={order} onChange={e=>{setOrder(e.target.value);setPreview(null)}}><option value="dmy">Day / month</option><option value="mdy">Month / day</option></select></label>
+
+ return <section className="panel">
+
+  <div className="panelhead">
+   <div>
+    <h2>Project metrics</h2>
+    <p>Import project data or enter figures. Leave unknown values blank: blank is not zero.</p>
+   </div>
   </div>
-  <div className="formfoot"><button type="button" className="btn" disabled={!file||busy} onClick={()=>check()}><Upload/> Preview import</button></div>
+
+  {error&&<div className="warnnote"><AlertTriangle/>{error}</div>}
+  {message&&<span className="successnote"><CheckCircle2/> {message}</span>}
+
+  {/* JIRA INTEGRATION */}
+  <h3 className="subhead">Connect Jira Project</h3>
+
+  <p className="muted">
+   Enter your Jira project or issue URL to import project metrics directly.
+  </p>
+
+  <div className="formgrid">
+   <label className="widefield">
+    Jira Project URL
+    <input
+     type="url"
+     value={jiraUrl}
+     onChange={e=>setJiraUrl(e.target.value)}
+     placeholder="https://yourcompany.atlassian.net/browse/PROJECT-123"
+    />
+   </label>
+  </div>
+
+  <div className="formfoot">
+   <button
+    type="button"
+    className="btn primary"
+    disabled={!jiraUrl.trim()||busy}
+    onClick={connectJira}
+   >
+    {busy?'Connecting...':'Connect Jira & Import Metrics'}
+   </button>
+  </div>
+
+  {jiraResult&&
+   <div className="preview">
+    <h3>Jira Import Result</h3>
+
+    <p className="successnote">
+     <CheckCircle2/> Jira data imported successfully.
+    </p>
+
+    <div className="detailgrid">
+     <div>
+      <small>Jira Project Key</small>
+      <b>{jiraResult.jira_project_key||'—'}</b>
+     </div>
+
+     <div>
+      <small>Records Read</small>
+      <b>{jiraResult.records_read??'—'}</b>
+     </div>
+
+     <div>
+      <small>Records Imported</small>
+      <b>{jiraResult.records_used??'—'}</b>
+     </div>
+
+     <div>
+      <small>Snapshot ID</small>
+      <b>{jiraResult.snapshot_id??'—'}</b>
+     </div>
+    </div>
+
+    <Notes title="Jira Import Warnings" items={jiraResult.warnings}/>
+   </div>
+  }
+
+  {/* EXISTING FILE IMPORT */}
+  <h3 className="subhead">Import CSV, XLSX, JSON or Microsoft Project XML (Jira CSV works)</h3>
+
+  <div className="formgrid">
+   <label className="widefield">
+    File
+    <input
+     key={preview?'p':'n'+current.length}
+     type="file"
+     accept=".csv,.xlsx,.json,.xml"
+     onChange={e=>{
+      setFile(e.target.files?.[0]||null);
+      setPreview(null);
+     }}
+    />
+   </label>
+
+   <label>
+    Status date (decides what is overdue)
+    <input
+     type="date"
+     value={asOf}
+     onChange={e=>{
+      setAsOf(e.target.value);
+      setPreview(null);
+     }}
+    />
+   </label>
+
+   <label>
+    Date order for 01/02/2026
+    <select
+     value={order}
+     onChange={e=>{
+      setOrder(e.target.value);
+      setPreview(null);
+     }}
+    >
+     <option value="dmy">Day / month</option>
+     <option value="mdy">Month / day</option>
+    </select>
+   </label>
+  </div>
+
+  <div className="formfoot">
+   <button
+    type="button"
+    className="btn"
+    disabled={!file||busy}
+    onClick={()=>check()}
+   >
+    <Upload/> Preview import
+   </button>
+  </div>
+
   {preview&&<div className="preview">
-   <p><b>{preview.format}</b> · {preview.records_read} row(s) read, {preview.records_used} used, {preview.duplicates} duplicate(s), {preview.error_count} problem(s). Nothing is saved until you confirm.</p>
-   <details className="notes"><summary>Column mapping</summary><div className="formgrid">{preview.fields.map(f=><label key={f}>{label(f)}<select value={mapping[f]||''} onChange={e=>changeMapping(f,e.target.value)}><option value="">(not in file)</option>{preview.columns.map(c=><option key={c}>{c}</option>)}</select></label>)}</div></details>
-   <div className="tablewrap"><table><thead><tr><th>METRIC</th><th>VALUE</th></tr></thead><tbody>{Object.entries(preview.metrics).map(([k,v])=><tr key={k}><td>{label(k)}</td><td><b>{v}</b></td></tr>)}</tbody></table></div>
+   <p>
+    <b>{preview.format}</b> · {preview.records_read} row(s) read,
+    {' '}{preview.records_used} used,
+    {' '}{preview.duplicates} duplicate(s),
+    {' '}{preview.error_count} problem(s).
+    Nothing is saved until you confirm.
+   </p>
+
+   <details className="notes">
+    <summary>Column mapping</summary>
+    <div className="formgrid">
+     {preview.fields.map(f=><label key={f}>
+      {label(f)}
+      <select
+       value={mapping[f]||''}
+       onChange={e=>changeMapping(f,e.target.value)}
+      >
+       <option value="">(not in file)</option>
+       {preview.columns.map(c=><option key={c}>{c}</option>)}
+      </select>
+     </label>)}
+    </div>
+   </details>
+
+   <div className="tablewrap">
+    <table>
+     <thead><tr><th>METRIC</th><th>VALUE</th></tr></thead>
+     <tbody>
+      {Object.entries(preview.metrics).map(([k,v])=><tr key={k}>
+       <td>{label(k)}</td>
+       <td><b>{v}</b></td>
+      </tr>)}
+     </tbody>
+    </table>
+   </div>
+
    <Notes title="Not available from this file" items={preview.unavailable.map(u=>`${label(u.metric)}: ${u.reason}`)}/>
    <Notes title="Warnings" items={preview.warnings}/>
    <Notes title="Row problems" items={preview.errors.map(e=>`Row ${e.row}: ${e.message}`)}/>
-   <div className="formfoot"><button type="button" className="btn primary" disabled={busy} onClick={commit}>Confirm import</button></div>
+
+   <div className="formfoot">
+    <button
+     type="button"
+     className="btn primary"
+     disabled={busy}
+     onClick={commit}
+    >
+     Confirm import
+    </button>
+   </div>
   </div>}
+
+  {/* CURRENT METRICS */}
   <h3 className="subhead">Current values used by the next assessment</h3>
-  {current.length?<div className="tablewrap"><table><thead><tr><th>METRIC</th><th>VALUE</th><th>SOURCE</th><th>AS OF</th></tr></thead><tbody>{current.map(([k,m])=><tr key={k}><td>{m.label}</td><td><b>{m.value}</b></td><td>{m.source}</td><td>{m.measured_at?.slice(0,10)}</td></tr>)}</tbody></table></div>:<p className="muted">No metrics yet.</p>}
-  <details className="notes"><summary>Enter metrics by hand</summary><form onSubmit={save}><div className="formgrid">{data?.fields.map(f=><label key={f.name}>{f.label}<input type="number" min="0" step={f.kind==='count'?'1':'any'} max={f.kind==='percent'?100:undefined} value={values[f.name]||''} placeholder={f.value!=null?`current: ${f.value}`:'unknown'} onChange={e=>setValues({...values,[f.name]:e.target.value})}/></label>)}</div><div className="formfoot"><button className="btn primary" disabled={busy||!Object.values(values).some(v=>v.trim())}>Save metrics</button></div></form></details>
-  {!!data?.snapshots.length&&<details className="notes"><summary>Saved snapshots ({data.snapshots.length})</summary>{data.snapshots.map(s=><div className="projectrow" key={s.id}><div className="grow"><b>{s.source_name}</b><small>{s.source_type} · {s.measured_at?.slice(0,10)} · {Object.keys(s.values).length} metric(s)</small></div><button className="btn small" onClick={()=>remove(s.id)}>Remove</button></div>)}</details>}
+
+  {current.length?
+   <div className="tablewrap">
+    <table>
+     <thead>
+      <tr>
+       <th>METRIC</th>
+       <th>VALUE</th>
+       <th>SOURCE</th>
+       <th>AS OF</th>
+      </tr>
+     </thead>
+     <tbody>
+      {current.map(([k,m])=><tr key={k}>
+       <td>{m.label}</td>
+       <td><b>{m.value}</b></td>
+       <td>{m.source}</td>
+       <td>{m.measured_at?.slice(0,10)}</td>
+      </tr>)}
+     </tbody>
+    </table>
+   </div>
+   :<p className="muted">No metrics yet.</p>
+  }
+
+  {/* MANUAL METRICS */}
+  <details className="notes">
+   <summary>Enter metrics by hand</summary>
+
+   <form onSubmit={save}>
+    <div className="formgrid">
+     {data?.fields.map(f=><label key={f.name}>
+      {f.label}
+      <input
+       type="number"
+       min="0"
+       step={f.kind==='count'?'1':'any'}
+       max={f.kind==='percent'?100:undefined}
+       value={values[f.name]||''}
+       placeholder={f.value!=null?`current: ${f.value}`:'unknown'}
+       onChange={e=>setValues({...values,[f.name]:e.target.value})}
+      />
+     </label>)}
+    </div>
+
+    <div className="formfoot">
+     <button
+      className="btn primary"
+      disabled={busy||!Object.values(values).some(v=>v.trim())}
+     >
+      Save metrics
+     </button>
+    </div>
+   </form>
+  </details>
+
+  {/* SAVED SNAPSHOTS */}
+  {!!data?.snapshots.length&&
+   <details className="notes">
+    <summary>Saved snapshots ({data.snapshots.length})</summary>
+
+    {data.snapshots.map(s=><div className="projectrow" key={s.id}>
+     <div className="grow">
+      <b>{s.source_name}</b>
+      <small>
+       {s.source_type} · {s.measured_at?.slice(0,10)} · {Object.keys(s.values).length} metric(s)
+      </small>
+     </div>
+     <button className="btn small" onClick={()=>remove(s.id)}>Remove</button>
+    </div>)}
+   </details>
+  }
+
  </section>;
 }
 

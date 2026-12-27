@@ -35,13 +35,30 @@ TASK_ALIASES = {
     "milestone": ["milestone"],
     "resources": ["resource names", "assignee"],
 }
+
 STATUS_WORDS = {
-    "done": ["done", "closed", "resolved", "complete", "completed", "released"],
-    "in_progress": ["in progress", "in review", "in development", "testing", "in testing", "qa", "doing", "active", "code review"],
-    "blocked": ["blocked", "on hold", "impediment"],
-    "pending_approval": ["pending approval", "awaiting approval", "waiting for approval", "pending client approval"],
-    "todo": ["to do", "todo", "open", "backlog", "new", "not started", "selected for development", "reopened"],
+    "done": [
+        "done", "closed", "resolved", "complete", "completed",
+        "released", "deployed / published"
+    ],
+    "in_progress": [
+        "in progress", "in review", "in development", "testing",
+        "in testing", "qa", "doing", "active", "code review"
+    ],
+    "blocked": [
+        "blocked", "on hold", "impediment"
+    ],
+    "pending_approval": [
+        "pending approval", "awaiting approval",
+        "waiting for approval", "pending client approval"
+    ],
+    "todo": [
+        "to do", "todo", "open", "backlog", "new",
+        "not started", "selected for development", "reopened",
+        "ready for development", "not in planning"
+    ],
 }
+
 DEFECT_TYPES = {"bug", "defect"}
 CHANGE_TYPES = {"change request", "change"}
 CRITICAL_PRIORITIES = {"highest", "critical", "blocker", "urgent", "p0", "p1"}

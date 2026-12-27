@@ -41,3 +41,5 @@ google-genai==3.10.0
 pandas==3.1.2
 # run pip from the Backend_V2 folder so this relative path resolves
 -e ../Risk_Engine
+httpx==0.29.0
+defusedxml==0.7.1

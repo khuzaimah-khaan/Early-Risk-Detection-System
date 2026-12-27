@@ -39,3 +39,9 @@ def gemini_api_key() -> str | None:
 
 def gemini_model() -> str:
     return os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")      # same default as the prototype scripts
+def jira_email() -> str | None:
+    return os.getenv("JIRA_EMAIL") or None
+
+
+def jira_api_token() -> str | None:
+    return os.getenv("JIRA_API_TOKEN") or None
